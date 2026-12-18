@@ -1,48 +1,59 @@
 <div align="center">
 
-<img src="./assets/hero.svg" width="100%" alt="Rithwik Thummanapally — Full-Stack Engineering, AI Systems, Data Science" />
+<img src="./assets/hero.svg" width="100%" alt="Rithwik Thummanapally (@KenshinCommits) — Full-stack, Applied AI, Data Science. Synthora: clinical synthetic data lab built in 24h. SOVRA: air-gapped agentic AI workbench. Fizzi: 3D storefront with an AI voice sales agent." />
 
-<br/>
-
-<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="32" alt="Portfolio — visit" /></a>
-&nbsp;&nbsp;
-<a href="https://linkedin.com/in/rithwik-thummanapally"><img src="./assets/btn-linkedin.svg" height="32" alt="LinkedIn — connect" /></a>
+<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="40" alt="Portfolio" /></a>
+&nbsp;
+<a href="https://linkedin.com/in/rithwik-thummanapally"><img src="./assets/btn-linkedin.svg" height="40" alt="LinkedIn" /></a>
 
 </div>
 
 <br/>
 
-### `01` · About
+<img src="./assets/divider-work.svg" width="100%" alt="壱 · Selected work" />
 
-B.Tech CSE (Data Science) student at **MLR Institute of Technology, Hyderabad** (`'29`). I design and ship AI-integrated web applications from zero to production — fast, clean, and built to be used.
+<a href="https://synthora-wuhm.vercel.app/"><img src="./assets/card-synthora.svg" width="100%" alt="Synthora — clinical synthetic data lab, built in 24 hours at Convergence 2K26, VNR VJIET. Python, Pandas, Scikit-learn, FastAPI, React, TypeScript." /></a>
 
-- **Mentorship** — Guided **90+ students** at the Center for Innovation & Entrepreneurship (CIE), MLRIT
-- **Hackathons** — Shipped a full clinical data pipeline + web app inside **24 hours** at Convergence 2K26
-- **Recognition** — **Runner-Up** at CIE Workshop Carnival (Agentic AI) · **2nd Runner-Up** at Innovation Challenge Expo
+<a href="https://github.com/KenshinCommits/SOVRA"><img src="./assets/card-sovra.svg" width="100%" alt="SOVRA — on-premise, air-gapped agentic AI workbench for confidential industrial workflows (SIH26117). Local RAG on Qdrant, model router on Ollama. Python, FastAPI, React, TypeScript, Tailwind." /></a>
 
-<br/>
-
-### `02` · Selected Work
-
-<p align="center">
-  <a href="https://synthora-wuhm.vercel.app/"><img src="./assets/card-synthora.svg" width="48.5%" alt="Synthora — Clinical Synthetic Data Lab" /></a>&nbsp;<a href="https://sartorial-hackathon-tau.vercel.app/"><img src="./assets/card-sartorial.svg" width="48.5%" alt="Sartorial — AI-Powered Fashion Platform" /></a>
-</p>
-<p align="center">
-  <img src="./assets/card-unimarket.svg" width="48.5%" alt="UniMarket — Campus Marketplace" />&nbsp;<a href="https://equinox-2.0.mlritcie.in/"><img src="./assets/card-equinox.svg" width="48.5%" alt="The Equinox 2.0 — E-Summit Platform" /></a>
-</p>
-
-> **Public Lab & Repos:** [`SOVRA`](https://github.com/KenshinCommits/SOVRA) · [`placementIntelligence`](https://github.com/KenshinCommits/placementIntelligence) · [`Fizzy`](https://github.com/KenshinCommits/Fizzy) · [`jarvis_master`](https://github.com/KenshinCommits/jarvis_master)
+<a href="https://github.com/KenshinCommits/Fizzy"><img src="./assets/card-fizzi.svg" width="100%" alt="Fizzi — AI-powered platform for a fictional craft soda brand: 3D storefront, CRM dashboard, REST API, and Fulky, a Retell AI voice sales agent. Next.js, React, TypeScript, Express, MongoDB, Socket.IO." /></a>
 
 <br/>
 
-### `03` · Stack & Footprint
+<img src="./assets/divider-builds.svg" width="100%" alt="弐 · More builds" />
 
-<div align="center">
+<p align="center">
+  <a href="https://sartorial-hackathon-tau.vercel.app/"><img src="./assets/card-sartorial.svg" width="48.5%" alt="Sartorial — AI fashion platform: Style DNA feed, Stylo AI chatbot on Groq Llama 3.3-70B, WebAR try-on via Snap Camera Kit. React, TypeScript, Supabase." /></a>
+  <a href="https://equinox-2.0.mlritcie.in/"><img src="./assets/card-equinox.svg" width="48.5%" alt="The Equinox 2.0 — CIE MLRIT E-Summit 2026 site. Web developer: landing page, slot booking, database manager, RAG chatbot, animations." /></a>
+</p>
+<p align="center">
+  <a href="https://unimarket-eosin.vercel.app/"><img src="./assets/card-unimarket.svg" width="48.5%" alt="UniMarket — campus P2P marketplace for MLRIT students: roll-number role auth, Lyzr.ai chatbot, Resend emails." /></a>
+  <a href="https://github.com/KenshinCommits/placementIntelligence"><img src="./assets/card-placement.svg" width="48.5%" alt="placementIntelligence — placement readiness scoring: PostgreSQL feature engineering, Random Forest, hybrid rule + ML insights. FastAPI, Streamlit, Docker." /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/KenshinCommits/jarvis_master"><img src="./assets/card-shail.svg" width="48.5%" alt="SHAIL (jarvis_master) — desktop AI assistant: system control, RAG memory, MCP integrations." /></a>
+</p>
 
-<img src="./assets/telemetry.svg" width="100%" alt="Language Footprint and Core Toolkit" />
+<br/>
+
+<img src="./assets/divider-stack.svg" width="100%" alt="参 · Stack" />
+
+<img src="./assets/stack.svg" width="100%" alt="Languages: Python, C, TypeScript, JavaScript, SQL. Frontend: React, Vite, Tailwind, Framer Motion. Backend and data: FastAPI, Supabase, PostgreSQL, Pandas, Scikit-learn, Groq API. Ship: Vercel, Render, Git." />
+
+<br/>
+
+<img src="./assets/divider-activity.svg" width="100%" alt="肆 · Activity" />
+
+<img src="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/languages.svg" width="100%" alt="Top languages by code size, generated by this repo's GitHub Action" />
+
+<img src="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/activity.svg" width="100%" alt="Contributions over the last 30 days, generated by this repo's GitHub Action" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/snake-dark.svg" width="100%" alt="Contribution graph being eaten by a snake" />
+</picture>
 
 <br/><br/>
 
-<img src="./assets/footer.svg" width="100%" alt="花は桜木、人は武士" />
-
-</div>
+<img src="./assets/footer.svg" width="100%" alt="花は桜木、人は武士 — among flowers the cherry blossom, among people the warrior" />

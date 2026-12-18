@@ -1,117 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="900" height="248" role="img" aria-label="Rithwik Thummanapally — Full-Stack, AI Systems, Data Science">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Rithwik Thummanapally — Full-stack, Applied AI, Data Science">
+  <title>Rithwik Thummanapally · KenshinCommits</title>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .jp   { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Songti SC', serif; }
+  </style>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0e14"/>
-      <stop offset="65%" stop-color="#0f131c"/>
-      <stop offset="100%" stop-color="#17111a"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0B10"/>
+      <stop offset="0.7" stop-color="#101018"/>
+      <stop offset="1" stop-color="#1A0F16"/>
     </linearGradient>
-    <radialGradient id="crimsonGlow" cx="78%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.18"/>
-      <stop offset="55%" stop-color="#be123c" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    <radialGradient id="glow" cx="0.83" cy="0.5" r="0.45">
+      <stop offset="0" stop-color="#FF4D6D" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#FF4D6D" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="100%" stop-color="#fda4af"/>
+    <linearGradient id="name" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+      <stop offset="0" stop-color="#EDEDF2"/>
+      <stop offset="0.42" stop-color="#EDEDF2"/>
+      <stop offset="0.5" stop-color="#FFB3C6"/>
+      <stop offset="0.58" stop-color="#EDEDF2"/>
+      <stop offset="1" stop-color="#EDEDF2"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-640 0;640 0" dur="7s" repeatCount="indefinite"/>
     </linearGradient>
-    <linearGradient id="bladeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#64748b"/>
-      <stop offset="45%" stop-color="#e2e8f0"/>
-      <stop offset="85%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#fda4af"/>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5C5C6E"/>
+      <stop offset="0.6" stop-color="#D8D8E2"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
-    <linearGradient id="ensoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.88"/>
-      <stop offset="55%" stop-color="#fda4af" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="#334155" stop-opacity="0.15"/>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFB3C6" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.32"/>
-    </pattern>
-    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    <linearGradient id="enso" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF4D6D"/>
+      <stop offset="0.6" stop-color="#FFB3C6" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#FF4D6D" stop-opacity="0.15"/>
     </linearGradient>
-    <mask id="gridMask">
-      <rect width="900" height="248" fill="url(#gridFade)"/>
-    </mask>
-    <style>
-      @keyframes petalDrift1 {
-        0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.92; }
-        50% { transform: translate(-7px, 5px) rotate(12deg); opacity: 0.72; }
-      }
-      @keyframes petalDrift2 {
-        0%, 100% { transform: translate(0px, 0px) rotate(-8deg); opacity: 0.78; }
-        50% { transform: translate(-9px, -4px) rotate(10deg); opacity: 0.96; }
-      }
-      .petal-a { animation: petalDrift1 6.5s ease-in-out infinite; transform-origin: 650px 76px; }
-      .petal-b { animation: petalDrift2 7.5s ease-in-out infinite; transform-origin: 785px 160px; }
-    </style>
+    <clipPath id="frame"><rect width="900" height="260" rx="16"/></clipPath>
+    <clipPath id="bladeClip"><path d="M112,163 L540,163 Q556,164 562,166 L112,169 Z"/></clipPath>
+    <clipPath id="t1"><rect x="72" y="192" height="26" width="0">
+      <animate attributeName="width" values="0;505;505;0;0" keyTimes="0;0.12;0.3;0.301;1" dur="15s" begin="0s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="t2"><rect x="72" y="192" height="26" width="0">
+      <animate attributeName="width" values="0;408;408;0;0" keyTimes="0;0.1;0.3;0.301;1" dur="15s" begin="5s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <clipPath id="t3"><rect x="72" y="192" height="26" width="0">
+      <animate attributeName="width" values="0;457;457;0;0" keyTimes="0;0.11;0.3;0.301;1" dur="15s" begin="10s" repeatCount="indefinite"/>
+    </rect></clipPath>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="0.5" y="0.5" width="899" height="247" rx="14" fill="url(#bgGrad)" stroke="#1f2533" stroke-width="1"/>
-  <rect x="1" y="1" width="898" height="246" rx="14" fill="url(#dotGrid)" mask="url(#gridMask)"/>
-  <rect x="1" y="1" width="898" height="246" rx="14" fill="url(#crimsonGlow)"/>
+  <g clip-path="url(#frame)">
+    <rect width="900" height="260" fill="url(#bg)"/>
+    <rect width="900" height="260" fill="url(#glow)"/>
 
-  <!-- Subtle top-left blade accent line -->
-  <rect x="44" y="0.5" width="88" height="2.5" rx="1.25" fill="url(#accentGrad)"/>
-
-  <!-- Right Emblem: Enso Moon + Katana Slash + Sakura Blossoms -->
-  <g transform="translate(722, 126)">
-    <circle cx="0" cy="0" r="76" fill="none" stroke="url(#ensoGrad)" stroke-width="3.5" stroke-dasharray="385 95" stroke-linecap="round" transform="rotate(-35)"/>
-    <circle cx="0" cy="0" r="64" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
-
-    <g transform="rotate(-32)">
-      <path d="M -98 2 L 64 2 L 88 -5 L 62 -3 L -98 -2 Z" fill="#f43f5e" fill-opacity="0.16"/>
-      <path d="M -92 1.5 L 62 1.5 C 74 1.5 83 -2 89 -5.5 C 79 -3.5 70 -2.5 60 -2.5 L -92 -2.5 Z" fill="url(#bladeGrad)"/>
-      <rect x="-56" y="-8" width="4" height="15" rx="1.5" fill="#f43f5e"/>
-      <rect x="-96" y="-3.2" width="40" height="5.4" rx="1.5" fill="#1e222d" stroke="#475569" stroke-width="0.7"/>
-      <path d="M -90 -3 L -85 2 M -82 -3 L -77 2 M -74 -3 L -69 2 M -66 -3 L -61 2" stroke="#fda4af" stroke-width="1" stroke-opacity="0.75"/>
+    <!-- ensō + kanji -->
+    <g>
+      <circle cx="750" cy="130" r="106" fill="none" stroke="#2A2A36" stroke-width="1" stroke-dasharray="2 9">
+        <animateTransform attributeName="transform" type="rotate" values="0 750 130;360 750 130" dur="90s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="750" cy="130" r="88" fill="none" stroke="url(#enso)" stroke-width="9" stroke-linecap="round" pathLength="100" stroke-dasharray="88 100" transform="rotate(-70 750 130)">
+        <animate attributeName="stroke-dasharray" values="0 100;88 100" dur="2.4s" fill="freeze"/>
+      </circle>
+      <circle cx="750" cy="130" r="81" fill="none" stroke="#FFB3C6" stroke-opacity="0.25" stroke-width="2" stroke-linecap="round" pathLength="100" stroke-dasharray="70 100" transform="rotate(-50 750 130)"/>
+      <text x="750" y="158" text-anchor="middle" class="jp" font-size="78" fill="#FF4D6D" opacity="0.55" filter="url(#soft)">剣</text>
+      <text x="750" y="158" text-anchor="middle" class="jp" font-size="78" fill="#EDEDF2">剣
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="4s" repeatCount="indefinite"/>
+      </text>
     </g>
-  </g>
 
-  <!-- Sakura Blossoms & Petals -->
-  <g class="petal-a">
-    <g transform="translate(652, 74) scale(0.95)" fill="#fda4af" fill-opacity="0.88">
-      <path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(0)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(72)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(144)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(216)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(288)"/>
-      <circle cx="0" cy="0" r="2.2" fill="#f43f5e"/>
+    <!-- identity -->
+    <text x="48" y="58" class="mono" font-size="14" letter-spacing="2" fill="#FF4D6D">@KENSHINCOMMITS</text>
+    <text x="48" y="108" class="sans" font-size="44" font-weight="800" fill="url(#name)">Rithwik Thummanapally</text>
+    <text x="48" y="140" class="sans" font-size="18" fill="#8A8A9A">Full-stack · Applied AI · Data Science</text>
+
+    <!-- katana rule -->
+    <rect x="48" y="161" width="56" height="10" rx="2" fill="#1E1E28" stroke="#2A2A36"/>
+    <path d="M54,161 l8,10 M64,161 l8,10 M74,161 l8,10 M84,161 l8,10 M94,161 l8,10" stroke="#3A3A48" stroke-width="2"/>
+    <ellipse cx="108" cy="166" rx="3.5" ry="10" fill="#E6B450"/>
+    <path d="M112,163 L540,163 Q556,164 562,166 L112,169 Z" fill="url(#blade)"/>
+    <g clip-path="url(#bladeClip)">
+      <rect x="-120" y="160" width="120" height="12" fill="url(#sweep)">
+        <animate attributeName="x" values="-120;-120;600" keyTimes="0;0.55;1" dur="5s" repeatCount="indefinite"/>
+      </rect>
     </g>
-    <path d="M 632 104 C 636 98, 643 101, 641 108 C 639 111, 635 112, 633 110 C 631 112, 628 109, 632 104 Z" fill="#f43f5e" fill-opacity="0.75"/>
-  </g>
-  <g class="petal-b">
-    <g transform="translate(792, 158) scale(0.75) rotate(18)" fill="#fecdd3" fill-opacity="0.86">
-      <path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(0)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(72)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(144)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(216)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(288)"/>
-      <circle cx="0" cy="0" r="2" fill="#f43f5e"/>
+
+    <!-- typing line -->
+    <text x="48" y="211" class="mono" font-size="16" fill="#FF4D6D">$</text>
+    <g class="mono" font-size="16" fill="#EDEDF2">
+      <text x="72" y="211" xml:space="preserve" clip-path="url(#t1)">synthora → clinical synthetic data lab, built in 24h</text>
+      <text x="72" y="211" xml:space="preserve" clip-path="url(#t2)">sovra    → air-gapped agentic AI workbench</text>
+      <text x="72" y="211" xml:space="preserve" clip-path="url(#t3)">fizzi    → 3D storefront + AI voice sales agent</text>
     </g>
-    <path d="M 762 184 C 767 179, 773 182, 771 188 C 769 191, 765 192, 763 190 C 761 191, 759 188, 762 184 Z" fill="#fda4af" fill-opacity="0.72"/>
+    <g fill="#FF4D6D">
+      <animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
+      <rect x="72" y="197" width="9" height="18" opacity="0">
+        <animate attributeName="x" values="72;577;577;72;72" keyTimes="0;0.12;0.3;0.301;1" dur="15s" begin="0s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3;0.301;1" dur="15s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="72" y="197" width="9" height="18" opacity="0">
+        <animate attributeName="x" values="72;480;480;72;72" keyTimes="0;0.1;0.3;0.301;1" dur="15s" begin="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3;0.301;1" dur="15s" begin="5s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="72" y="197" width="9" height="18" opacity="0">
+        <animate attributeName="x" values="72;529;529;72;72" keyTimes="0;0.11;0.3;0.301;1" dur="15s" begin="10s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3;0.301;1" dur="15s" begin="10s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- falling petals -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="590,-20;660,280" dur="11s" begin="-1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-1s" repeatCount="indefinite"/>
+      <use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="680,-20;610,280" dur="14s" begin="-6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.85;1" dur="14s" begin="-6s" repeatCount="indefinite"/>
+      <g transform="scale(0.7)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="360;0" dur="7s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="860,-20;800,280" dur="12s" begin="-3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.1;0.85;1" dur="12s" begin="-3s" repeatCount="indefinite"/>
+      <g transform="scale(0.9)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="780,-20;850,280" dur="16s" begin="-10s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="16s" begin="-10s" repeatCount="indefinite"/>
+      <g transform="scale(0.6)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;-360" dur="8s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="420,-20;470,280" dur="15s" begin="-8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.1;0.85;1" dur="15s" begin="-8s" repeatCount="indefinite"/>
+      <g transform="scale(0.55)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="700,-20;730,280" dur="10s" begin="-4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.85;0.85;0" keyTimes="0;0.1;0.85;1" dur="10s" begin="-4s" repeatCount="indefinite"/>
+      <g transform="scale(0.8)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="4.5s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="250,-20;210,280" dur="18s" begin="-12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.35;0.35;0" keyTimes="0;0.1;0.85;1" dur="18s" begin="-12s" repeatCount="indefinite"/>
+      <g transform="scale(0.5)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="9s" repeatCount="indefinite"/></use></g>
+    </g>
+
+    <rect x="0.5" y="0.5" width="899" height="259" rx="15.5" fill="none" stroke="#2A2A36"/>
   </g>
-
-  <!-- Traditional Hanko Seal (top-right) -->
-  <g transform="translate(836, 26)">
-    <rect x="0" y="0" width="34" height="34" rx="5" fill="#e11d48" fill-opacity="0.14" stroke="#f43f5e" stroke-width="1.3"/>
-    <text x="17" y="23.5" text-anchor="middle" font-family="'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif" font-size="18" font-weight="700" fill="#fda4af">剣</text>
-  </g>
-
-  <!-- Left Editorial Content -->
-  <g transform="translate(44, 40)">
-    <rect x="0" y="0" width="318" height="24" rx="12" fill="#171b26" stroke="#283044" stroke-width="1"/>
-    <circle cx="15" cy="12" r="3.5" fill="#f43f5e"/>
-    <text x="27" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#fda4af">KENSHINCOMMITS // HYDERABAD · MLRIT '29</text>
-  </g>
-
-  <text x="44" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#f8fafc">Rithwik Thummanapally</text>
-
-  <rect x="44" y="131" width="54" height="2.5" rx="1.25" fill="url(#accentGrad)"/>
-
-  <text x="44" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#cbd5e1">
-    Full-Stack Engineering<tspan fill="#f43f5e">  ·  </tspan>AI Systems<tspan fill="#f43f5e">  ·  </tspan>Data Science
-  </text>
-
-  <text x="44" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#8b949e">
-    <tspan fill="#fda4af" font-weight="600">一期一会</tspan>
-    <tspan fill="#475569">  |  </tspan>
-    <tspan>build fast · ship real · consistency &gt; motivation</tspan>
-  </text>
 </svg>

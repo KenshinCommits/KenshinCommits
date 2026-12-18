@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 32" width="176" height="32" role="img" aria-label="LinkedIn">
-  <rect x="0.5" y="0.5" width="175" height="31" rx="8" fill="#131722" stroke="#283145" stroke-width="1"/>
-  <rect x="12" y="9" width="14" height="14" rx="3" fill="#fda4af" fill-opacity="0.16" stroke="#fda4af" stroke-opacity="0.6" stroke-width="1"/>
-  <text x="19" y="19.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" fill="#fda4af">in</text>
-  <text x="34" y="20" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#e2e8f0">LINKEDIN</text>
-  <text x="162" y="20" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" fill="#8b949e">connect ↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
+  <style>.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }</style>
+  <rect x="0.75" y="0.75" width="178.5" height="38.5" rx="19.25" fill="#0B0B10" stroke="#FF4D6D" stroke-width="1.5">
+    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="22" cy="20" r="4" fill="#FF4D6D">
+    <animate attributeName="r" values="3;4.5;3" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="100" y="25" text-anchor="middle" class="mono" font-size="13" letter-spacing="1.5" fill="#EDEDF2">LINKEDIN ↗</text>
 </svg>

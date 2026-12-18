@@ -1,26 +1,77 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 186" width="440" height="186" role="img" aria-label="Synthora — Clinical Synthetic Data Lab">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="Synthora — clinical synthetic data lab, built in 24 hours at Convergence 2K26, VNR VJIET">
+  <title>Synthora</title>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+    .jp   { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Songti SC', serif; }
+    .chip rect { fill: #0B0B10; stroke: #2A2A36; }
+    .chip text { fill: #EDEDF2; }
+  </style>
   <defs>
-    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#111622"/>
-      <stop offset="100%" stop-color="#0b0e14"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16161F"/>
+      <stop offset="1" stop-color="#0E0E15"/>
     </linearGradient>
-    <linearGradient id="edgeAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f43f5e"/>
-      <stop offset="100%" stop-color="#fda4af"/>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFB3C6"/>
+      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
     </linearGradient>
+    <filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
+    <clipPath id="frame"><rect width="900" height="250" rx="14"/></clipPath>
+    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
   </defs>
 
-  <rect x="0.5" y="0.5" width="439" height="185" rx="12" fill="url(#cardBg)" stroke="#1f2533" stroke-width="1"/>
-  <rect x="24" y="0.5" width="54" height="2.5" rx="1.25" fill="url(#edgeAccent)"/>
+  <g clip-path="url(#frame)">
+    <rect width="900" height="250" fill="url(#bg)"/>
+    <text x="840" y="215" text-anchor="end" class="jp" font-size="170" fill="#FF4D6D" opacity="0.07">合成</text>
 
-  <text x="24" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#fda4af">24H HACKATHON · CONVERGENCE 2K26</text>
-  <rect x="358" y="20" width="58" height="20" rx="10" fill="#f43f5e" fill-opacity="0.14" stroke="#f43f5e" stroke-opacity="0.55" stroke-width="1"/><circle cx="370" cy="30" r="2.8" fill="#f43f5e"/><text x="378" y="33.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#fecdd3">LIVE ↗</text>
+    <!-- glow border pulse -->
+    <rect x="2" y="2" width="896" height="246" rx="13" fill="none" stroke="#FF4D6D" stroke-width="6" filter="url(#blur)" opacity="0.25">
+      <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0.75" y="0.75" width="898.5" height="248.5" rx="13.5" fill="none" stroke="#FF4D6D" stroke-width="1.5" opacity="0.6">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-200" y="0" width="200" height="2" fill="url(#sweep)">
+      <animate attributeName="x" values="-200;-200;900" keyTimes="0;0.4;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
 
-  <text x="24" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">
-    Synthora<tspan font-size="13" font-weight="500" fill="#64748b">  —  Clinical Synthetic Data Lab</tspan>
-  </text>
+    <!-- link pill -->
+    <rect x="776" y="26" width="96" height="28" rx="14" fill="none" stroke="#FF4D6D"/>
+    <text x="824" y="45" text-anchor="middle" class="mono" font-size="13" fill="#FF4D6D">live ↗</text>
 
-  <text x="24" y="94" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Multi-stage synthetic patient pipeline preserving</text><text x="24" y="111" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">statistical distributions &amp; correlations without</text><text x="24" y="128" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">exposing real healthcare records.</text>
+    <!-- copy -->
+    <text x="36" y="48" class="mono" font-size="12" letter-spacing="1.5" fill="#E6B450">BUILT IN 24H · CONVERGENCE 2K26 · VNR VJIET</text>
+    <text x="36" y="92" class="sans" font-size="36" font-weight="800" fill="#EDEDF2">Synthora</text>
+    <text x="36" y="128" class="sans" font-size="16" fill="#C4C4D0">Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon.</text>
+    <text x="36" y="152" class="sans" font-size="16" fill="#8A8A9A">Python data stack (Pandas, Scikit-learn) behind FastAPI, with a React + TypeScript UI.</text>
 
-  <rect x="24.0" y="148" width="58.8" height="21" rx="5" fill="#151a26" stroke="#252d3f" stroke-width="1"/><text x="53.4" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" fill="#cbd5e1">Python</text><rect x="89.8" y="148" width="65.6" height="21" rx="5" fill="#151a26" stroke="#252d3f" stroke-width="1"/><text x="122.6" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" fill="#cbd5e1">FastAPI</text><rect x="162.4" y="148" width="99.6" height="21" rx="5" fill="#151a26" stroke="#252d3f" stroke-width="1"/><text x="212.2" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" fill="#cbd5e1">Scikit-learn</text><rect x="269.0" y="148" width="52.0" height="21" rx="5" fill="#151a26" stroke="#252d3f" stroke-width="1"/><text x="295.0" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" fill="#cbd5e1">React</text><rect x="328.0" y="148" width="86.0" height="21" rx="5" fill="#151a26" stroke="#252d3f" stroke-width="1"/><text x="371.0" y="162" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="500" fill="#cbd5e1">TypeScript</text>
+    <!-- stack chips -->
+    <g class="mono" font-size="12" text-anchor="middle">
+      <g class="chip"><rect x="36" y="184" width="64" height="26" rx="13"/><text x="68" y="201">Python</text></g>
+      <g class="chip"><rect x="108" y="184" width="64" height="26" rx="13"/><text x="140" y="201">Pandas</text></g>
+      <g class="chip"><rect x="180" y="184" width="107" height="26" rx="13"/><text x="233.5" y="201">Scikit-learn</text></g>
+      <g class="chip"><rect x="295" y="184" width="71" height="26" rx="13"/><text x="330.5" y="201">FastAPI</text></g>
+      <g class="chip"><rect x="374" y="184" width="56" height="26" rx="13"/><text x="402" y="201">React</text></g>
+      <g class="chip"><rect x="438" y="184" width="92" height="26" rx="13"/><text x="484" y="201">TypeScript</text></g>
+    </g>
+
+    <!-- petals -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="640,-15;700,265" dur="12s" begin="-2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.85;1" dur="12s" begin="-2s" repeatCount="indefinite"/>
+      <g transform="scale(0.8)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="760,-15;720,265" dur="15s" begin="-9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.85;1" dur="15s" begin="-9s" repeatCount="indefinite"/>
+      <g transform="scale(0.6)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="360;0" dur="7s" repeatCount="indefinite"/></use></g>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="860,-15;880,265" dur="13s" begin="-5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="13s" begin="-5s" repeatCount="indefinite"/>
+      <g transform="scale(0.7)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/></use></g>
+    </g>
+  </g>
 </svg>
