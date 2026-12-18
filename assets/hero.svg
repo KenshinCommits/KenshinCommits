@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 248" width="900" height="248" role="img" aria-label="Rithwik Thummanapally — Full-Stack, AI Systems, Data Science">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="65%" stop-color="#0f131c"/>
+      <stop offset="100%" stop-color="#17111a"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#be123c" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <linearGradient id="bladeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="45%" stop-color="#e2e8f0"/>
+      <stop offset="85%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fda4af"/>
+    </linearGradient>
+    <linearGradient id="ensoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.88"/>
+      <stop offset="55%" stop-color="#fda4af" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" fill-opacity="0.32"/>
+    </pattern>
+    <linearGradient id="gridFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.9"/>
+    </linearGradient>
+    <mask id="gridMask">
+      <rect width="900" height="248" fill="url(#gridFade)"/>
+    </mask>
+    <style>
+      @keyframes petalDrift1 {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.92; }
+        50% { transform: translate(-7px, 5px) rotate(12deg); opacity: 0.72; }
+      }
+      @keyframes petalDrift2 {
+        0%, 100% { transform: translate(0px, 0px) rotate(-8deg); opacity: 0.78; }
+        50% { transform: translate(-9px, -4px) rotate(10deg); opacity: 0.96; }
+      }
+      .petal-a { animation: petalDrift1 6.5s ease-in-out infinite; transform-origin: 650px 76px; }
+      .petal-b { animation: petalDrift2 7.5s ease-in-out infinite; transform-origin: 785px 160px; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="899" height="247" rx="14" fill="url(#bgGrad)" stroke="#1f2533" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="246" rx="14" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+  <rect x="1" y="1" width="898" height="246" rx="14" fill="url(#crimsonGlow)"/>
+
+  <!-- Subtle top-left blade accent line -->
+  <rect x="44" y="0.5" width="88" height="2.5" rx="1.25" fill="url(#accentGrad)"/>
+
+  <!-- Right Emblem: Enso Moon + Katana Slash + Sakura Blossoms -->
+  <g transform="translate(722, 126)">
+    <circle cx="0" cy="0" r="76" fill="none" stroke="url(#ensoGrad)" stroke-width="3.5" stroke-dasharray="385 95" stroke-linecap="round" transform="rotate(-35)"/>
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+
+    <g transform="rotate(-32)">
+      <path d="M -98 2 L 64 2 L 88 -5 L 62 -3 L -98 -2 Z" fill="#f43f5e" fill-opacity="0.16"/>
+      <path d="M -92 1.5 L 62 1.5 C 74 1.5 83 -2 89 -5.5 C 79 -3.5 70 -2.5 60 -2.5 L -92 -2.5 Z" fill="url(#bladeGrad)"/>
+      <rect x="-56" y="-8" width="4" height="15" rx="1.5" fill="#f43f5e"/>
+      <rect x="-96" y="-3.2" width="40" height="5.4" rx="1.5" fill="#1e222d" stroke="#475569" stroke-width="0.7"/>
+      <path d="M -90 -3 L -85 2 M -82 -3 L -77 2 M -74 -3 L -69 2 M -66 -3 L -61 2" stroke="#fda4af" stroke-width="1" stroke-opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- Sakura Blossoms & Petals -->
+  <g class="petal-a">
+    <g transform="translate(652, 74) scale(0.95)" fill="#fda4af" fill-opacity="0.88">
+      <path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(0)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(72)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(144)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(216)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="2.2" fill="#f43f5e"/>
+    </g>
+    <path d="M 632 104 C 636 98, 643 101, 641 108 C 639 111, 635 112, 633 110 C 631 112, 628 109, 632 104 Z" fill="#f43f5e" fill-opacity="0.75"/>
+  </g>
+  <g class="petal-b">
+    <g transform="translate(792, 158) scale(0.75) rotate(18)" fill="#fecdd3" fill-opacity="0.86">
+      <path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(0)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(72)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(144)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(216)"/><path d="M 0 -2 C -4 -7, -5.5 -12, -1.5 -14 L 0 -11.8 L 1.5 -14 C 5.5 -12, 4 -7, 0 -2 Z" transform="rotate(288)"/>
+      <circle cx="0" cy="0" r="2" fill="#f43f5e"/>
+    </g>
+    <path d="M 762 184 C 767 179, 773 182, 771 188 C 769 191, 765 192, 763 190 C 761 191, 759 188, 762 184 Z" fill="#fda4af" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Traditional Hanko Seal (top-right) -->
+  <g transform="translate(836, 26)">
+    <rect x="0" y="0" width="34" height="34" rx="5" fill="#e11d48" fill-opacity="0.14" stroke="#f43f5e" stroke-width="1.3"/>
+    <text x="17" y="23.5" text-anchor="middle" font-family="'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif" font-size="18" font-weight="700" fill="#fda4af">剣</text>
+  </g>
+
+  <!-- Left Editorial Content -->
+  <g transform="translate(44, 40)">
+    <rect x="0" y="0" width="318" height="24" rx="12" fill="#171b26" stroke="#283044" stroke-width="1"/>
+    <circle cx="15" cy="12" r="3.5" fill="#f43f5e"/>
+    <text x="27" y="15.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#fda4af">KENSHINCOMMITS // HYDERABAD · MLRIT '29</text>
+  </g>
+
+  <text x="44" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.8" fill="#f8fafc">Rithwik Thummanapally</text>
+
+  <rect x="44" y="131" width="54" height="2.5" rx="1.25" fill="url(#accentGrad)"/>
+
+  <text x="44" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#cbd5e1">
+    Full-Stack Engineering<tspan fill="#f43f5e">  ·  </tspan>AI Systems<tspan fill="#f43f5e">  ·  </tspan>Data Science
+  </text>
+
+  <text x="44" y="204" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" fill="#8b949e">
+    <tspan fill="#fda4af" font-weight="600">一期一会</tspan>
+    <tspan fill="#475569">  |  </tspan>
+    <tspan>build fast · ship real · consistency &gt; motivation</tspan>
+  </text>
+</svg>
