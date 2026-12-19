@@ -331,7 +331,7 @@ def stack():
 
 # ---------------------------------------------------------------- contact / footer
 def contact():
-    h = 380
+    h = 280
     art, (aw, ah) = image_uri("contact-corner.webp", max_w=900, quality=80)
     pcss, pels = petals(10, W, h, 7, scale=(0.5, 0.9), dur=(10, 18), opacity=.7)
     css = pcss + f"""
@@ -347,16 +347,15 @@ def contact():
 <g class="branch"><image href="{art}" x="{W - bw + 40}" y="-30" width="{bw}" height="{bw * ah / aw:.0f}" opacity=".55"/></g>
 {pels}
 {t(36, 52, "(05) // CONTACT", size=12, fill=SAKURA, extra=' letter-spacing="1.6"')}
-{t(32, 150, "Let's build", cls="serif", size=76, fill=CHALK)}
-{t(32, 222, "something memorable.", cls="italic", size=76, fill=CHALK)}
-{t(36, 278, "linkedin.com/in/rithwik-t-888326314 ↗", size=16, fill=CHALK)}
-<rect class="ul" x="36" y="288" width="{len('linkedin.com/in/rithwik-t-888326314 ↗') * 9.6:.0f}" height="1.5" fill="{SAKURA}"/>
-<line x1="36" x2="{W - 36}" y1="322" y2="322" stroke="#ffffff" stroke-opacity=".1"/>
-{t(36, 350, "© 2026 // RITHWIK CHENDRA THUMMANAPALLY", size=10, extra=' letter-spacing="1.2"')}
-{t(W - 36, 350, "DESIGNED & BUILT FROM FIRST PRINCIPLES", size=10, anchor="end", extra=' letter-spacing="1.2"')}
+{t(32, 136, "LinkedIn", cls="italic", size=72, fill=CHALK)}
+{t(36, 178, "linkedin.com/in/rithwik-t-888326314 ↗", size=16, fill=CHALK)}
+<rect class="ul" x="36" y="188" width="{len('linkedin.com/in/rithwik-t-888326314 ↗') * 9.6:.0f}" height="1.5" fill="{SAKURA}"/>
+<line x1="36" x2="{W - 36}" y1="222" y2="222" stroke="#ffffff" stroke-opacity=".1"/>
+{t(36, 250, "© 2026 // RITHWIK CHENDRA THUMMANAPALLY", size=10, extra=' letter-spacing="1.2"')}
+{t(W - 36, 250, "@KENSHINCOMMITS", size=10, anchor="end", extra=' letter-spacing="1.2"')}
 <rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
-    return svg(W, h, "Let's build something memorable. Find me on LinkedIn.", body, css)
+    return svg(W, h, "Contact: find me on LinkedIn.", body, css)
 
 
 def button(label, w=200):

@@ -42,4 +42,4 @@
 
 <br/><br/>
 
-<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/contact.svg" width="100%" alt="Let's build something memorable. Find me on LinkedIn." /></a>
+<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/contact.svg" width="100%" alt="Contact: find me on LinkedIn." /></a>
