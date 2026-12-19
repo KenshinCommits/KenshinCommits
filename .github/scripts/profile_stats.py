@@ -12,6 +12,7 @@ Env:
   HIDE_LANGS      comma list of languages to skip (e.g. "HTML,CSS,Shell")
 """
 import datetime as dt
+import http.client
 import json
 import os
 import sys
@@ -99,13 +100,14 @@ def render_languages(totals, stamp):
     return svg(W, h, f"Top languages ({SCOPE}): {desc}", body, css)
 
 
-def rest(path, tries=4):
-    """GET from the REST API, waiting out the search rate limit (30 requests a minute)."""
-    req = urllib.request.Request(
-        "https://api.github.com/" + path,
-        headers={"Authorization": f"bearer {TOKEN}", "Accept": "application/vnd.github+json",
-                 "User-Agent": "profile-stats"},
-    )
+def rest(path, tries=6):
+    """GET from the REST API, waiting out the search rate limit. Sent without a token when
+    SEARCH_AUTH is unset: the Actions token cannot search a user's commits (422), while
+    anonymous search can, at 10 requests a minute."""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats"}
+    if os.environ.get("SEARCH_AUTH", "1" if PAT else "") or not os.environ.get("GITHUB_ACTIONS"):
+        headers["Authorization"] = f"bearer {TOKEN}"
+    req = urllib.request.Request("https://api.github.com/" + path, headers=headers)
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -115,10 +117,14 @@ def rest(path, tries=4):
                 raise
             reset = e.headers.get("Retry-After") or (int(e.headers.get("X-RateLimit-Reset", 0)) - time.time())
             time.sleep(min(max(float(reset), 5), 65))
+        except (http.client.IncompleteRead, urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == tries - 1:
+                raise
+            time.sleep(3)
 
 
 def fetch_activity(today):
-    """A year of public commits and pull requests, counted from the search API. The
+    """A year of public commits, counted day by day from the search API. The
     profile's contribution calendar is hidden, so it cannot be read; search still can."""
     since = (today - dt.timedelta(days=364)).isoformat()
     per_day, page = {}, 1
@@ -132,10 +138,9 @@ def fetch_activity(today):
             break
         page += 1
     commits = sum(per_day.values())
-    prs = rest(f"search/issues?q=author:{USER}+type:pr+created:>={since}&per_page=1")["total_count"]
     days = [((today - dt.timedelta(days=i)).isoformat(),) for i in range(364, -1, -1)]
     days = [(d, per_day.get(d, 0)) for (d,) in days]
-    return {"commits": commits, "prs": prs}, days
+    return {"commits": commits}, days
 
 
 def streaks(days):
@@ -162,7 +167,7 @@ def render_telemetry(c, days, stamp):
         ("COMMITS", f"{c['commits']:,}", "LAST 12 MONTHS"),
         ("CURRENT STREAK", f"{current}", "DAYS IN A ROW"),
         ("LONGEST STREAK", f"{longest}", "DAYS, LAST 12 MONTHS"),
-        ("PULL REQUESTS", f"{c['prs']:,}", "LAST 12 MONTHS"),
+        ("ACTIVE DAYS", f"{sum(1 for _, n in days if n)}", "OF THE LAST 365"),
     ]
     tiles, tw = [], (W - 72) / 4
     for i, (label, value, note) in enumerate(stats):
@@ -207,7 +212,7 @@ def render_telemetry(c, days, stamp):
 <rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
     label = (f"Telemetry: {stats[0][1]} public commits in the last year, current streak {current} days, "
-             f"longest {longest} days, {stats[3][1]} pull requests; {active} of the last 60 days active.")
+             f"longest {longest} days, {stats[3][1]} active days; {active} of the last 60 days active.")
     return svg(W, h, label, body, css)
 
 
@@ -230,7 +235,7 @@ def main():
     print(f"wrote languages.svg ({len(totals)} languages, {len(repos)} repos)")
     try:
         c, days = fetch_activity(now.date())
-    except urllib.error.URLError as e:  # keep the languages card even if search is down
+    except (urllib.error.URLError, http.client.HTTPException, OSError) as e:  # keep the languages card
         # the output branch is rebuilt from scratch, so carry the last card over
         print(f"::warning::telemetry not refreshed, keeping the last card: {e}")
         url = f"https://raw.githubusercontent.com/{USER}/{USER}/output/telemetry.svg"
@@ -243,7 +248,7 @@ def main():
         return
     with open(os.path.join(OUT, "telemetry.svg"), "w", encoding="utf-8") as f:
         f.write(render_telemetry(c, days, now.strftime("%Y-%m-%d %H:%M")))
-    print(f"wrote telemetry.svg ({c['commits']} commits, {c['prs']} PRs)")
+    print(f"wrote telemetry.svg ({c['commits']} commits)")
 
 
 if __name__ == "__main__":
