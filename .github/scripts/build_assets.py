@@ -331,7 +331,7 @@ def stack():
 
 # ---------------------------------------------------------------- contact / footer
 def contact():
-    h = 280
+    h = 230
     art, (aw, ah) = image_uri("contact-corner.webp", max_w=900, quality=80)
     pcss, pels = petals(10, W, h, 7, scale=(0.5, 0.9), dur=(10, 18), opacity=.7)
     css = pcss + f"""
@@ -347,26 +347,46 @@ def contact():
 <g class="branch"><image href="{art}" x="{W - bw + 40}" y="-30" width="{bw}" height="{bw * ah / aw:.0f}" opacity=".55"/></g>
 {pels}
 {t(36, 52, "(05) // CONTACT", size=12, fill=SAKURA, extra=' letter-spacing="1.6"')}
-{t(32, 136, "LinkedIn", cls="italic", size=72, fill=CHALK)}
-{t(36, 178, "linkedin.com/in/rithwik-t-888326314 ↗", size=16, fill=CHALK)}
-<rect class="ul" x="36" y="188" width="{len('linkedin.com/in/rithwik-t-888326314 ↗') * 9.6:.0f}" height="1.5" fill="{SAKURA}"/>
-<line x1="36" x2="{W - 36}" y1="222" y2="222" stroke="#ffffff" stroke-opacity=".1"/>
-{t(36, 250, "© 2026 // RITHWIK CHENDRA THUMMANAPALLY", size=10, extra=' letter-spacing="1.2"')}
-{t(W - 36, 250, "@KENSHINCOMMITS", size=10, anchor="end", extra=' letter-spacing="1.2"')}
+{t(32, 132, "Say hi.", cls="italic", size=76, fill=CHALK)}
+<rect class="ul" x="36" y="150" width="180" height="1.5" fill="{SAKURA}"/>
+<line x1="36" x2="{W - 36}" y1="178" y2="178" stroke="#ffffff" stroke-opacity=".1"/>
+{t(36, 206, "© 2026 // RITHWIK CHENDRA THUMMANAPALLY", size=10, extra=' letter-spacing="1.2"')}
+{t(W - 36, 206, "LINKS BELOW ↓", size=10, fill=SAKURA, anchor="end", extra=' letter-spacing="1.2"')}
 <rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
-    return svg(W, h, "Contact: find me on LinkedIn.", body, css)
+    return svg(W, h, "Contact: say hi. Links below.", body, css)
 
 
-def button(label, w=200):
-    h = 44
-    css = """@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}.blink{animation:blink 1.8s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.6s ease-in-out infinite}"""
-    body = f"""<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="22" fill="{PAPER}" stroke="#ffffff" stroke-opacity=".18"/>
-<circle class="blink" cx="22" cy="22" r="3.5" fill="{SAKURA}"/>
-{t(38, 26.5, label.upper(), size=12, fill=CHALK, extra=' letter-spacing="1.8"')}
-<g class="arrow">{t(w - 22, 27, "↗", size=14, fill=SAKURA, anchor="end")}</g>"""
-    return svg(w, h, label, body, css)
+ICONS = {
+    # five sakura petals around a centre, for the portfolio
+    "portfolio": "".join(f'<use href="#petal" transform="rotate({i * 72} 12 12) translate(12 12) rotate(-90) scale(.62) translate(1 -3)"/>' for i in range(5))
+                 + '<circle cx="12" cy="12" r="1.6" fill="#09090b"/>',
+    "linkedin": '<path fill="#09090b" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z"/>',
+    "github": '<path fill="#09090b" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/>',
+}
+
+
+def badge_button(label, icon, petal_fill=None):
+    """Badge-style link: a sakura icon tile on the left, the label on paper to its right."""
+    h = 36
+    lw = len(label) * 9.3 + 46
+    w = round(h + lw)
+    css = """@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.8s ease-in-out infinite}
+@keyframes sheen{0%,70%{transform:translateX(-60px)}100%{transform:translateX(260px)}}.sheen{animation:sheen 4.5s ease-in-out infinite}"""
+    defs = (f'<path id="petal" d="M0 0C3-5 9-7 13-4C15-2 14 1 13 2C9 6 3 5 0 0Z" fill="#09090b"/>'
+            f'<clipPath id="r"><rect width="{w}" height="{h}" rx="4"/></clipPath>'
+            f'<linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+    body = f"""<g clip-path="url(#r)">
+<rect width="{w}" height="{h}" fill="{PAPER}"/>
+<rect width="{h}" height="{h}" fill="{SAKURA}"/>
+<g transform="translate({(h - 20) / 2} {(h - 20) / 2}) scale({20 / 24})">{ICONS[icon]}</g>
+<rect class="sheen" x="0" y="0" width="50" height="{h}" fill="url(#sh)"/>
+</g>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+{t(h + 14, 23, label.upper(), size=12, fill=CHALK, extra=' letter-spacing="2" font-weight="500"')}
+<g class="arrow">{t(w - 12, 23.5, "↗", size=13, fill=SAKURA, anchor="end")}</g>"""
+    return svg(w, h, label, body, css, defs)
 
 
 def main():
@@ -378,8 +398,9 @@ def main():
         "header-activity.svg": header(4, "Languages", "What the code is written in.", "live data", 14),
         "stack.svg": stack(),
         "contact.svg": contact(),
-        "btn-portfolio.svg": button("Portfolio"),
-        "btn-linkedin.svg": button("LinkedIn"),
+        "btn-portfolio.svg": badge_button("Portfolio", "portfolio"),
+        "btn-linkedin.svg": badge_button("LinkedIn", "linkedin"),
+        "btn-github.svg": badge_button("Repositories", "github"),
     }
     for p in FEATURED:
         files[f"card-{p['slug']}.svg"] = card_feature(p)

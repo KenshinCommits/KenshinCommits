@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 194 36" width="194" height="36" role="img" aria-label="Repositories">
+<title>Repositories</title>
+<style>
+@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAANsABAAAAAABlwAAAMUAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AXBEICoUAg38BNgIkAxYLFgAEIAVyByAMBxupBFGUDsZ1kB8JmZs+ms8iLo+y9WSuuUSLUrT4LR6eX8d37pv5mrX5wZVCkkraUKgQN6IqFHjmWfcexvtviUqf0KxIJKshbZFuRNxKWP57w05cTn+e/wtt9zF20ZgaBZhgwOke5w8cJpZouIEg3YaUJgnEBW2GD/hvQKA9IAmhSggU+hsolq9cv121HMoSECiMNFo6MVzHo7Vnj+t9DnQ+T3vjjgrStbQb66LtcdDUWEyihrECg+1duxSvDR4ymf39f4f/SYFHQBqZ3mOwCiFUS+guw3DpQnPL2UDr2dqj0Umo1NdYCSnyuEMcJN4iQ8P0HAHjcmcQICGrb0aE5VabHd97udJgK6yx2fYhk2UJ4ZtsvUf51Y4n7rt3g2DXCFGWOiEUoDs64il+AXKQCSENMIoQeZa1b9+1Y4eaTjXjqnu1q+iQ13WoaDjSPs61t4DktYt9sSI6KPJ2BtcOPjyAcMfjI2ro/h5I7Xd3zqFHrTwgg3dSvkdFpnjuIAgEox6eXQQftHuQvSTUq+eh2u8Rj+kUCyweOZCaHEcMhyiXWOCylk6uJyeNbSNIB0LAjsW5fyPB+7L2EqDgeaJ/HBcPNIzTVt0P2oKGdVag3DrOHLf2+vkArkYapFCDEq2UGlBDSoSARCehBnskZp5QKtQKXYnHFXWuzQf8L3/yQjozJJUww/qXyIfxLcM8pVogVKp4w4D/5UeST2cERFp9uSR+SlQxxGhm9vWzZUouT6Zg9wOkGnUJieWJ28vSimQipYCFJ0p2CrK0SeZKDY/uDJEl4cYKwO1livk8rphFJZAkt4XZ6iRTtZbP8hRRgHLgwvprvRgA5LrNcOH7U2/U0lbqsXFx0XyeKsrILz98h4NysUCamX+8cjoe6jT/WzWcfYUP7+7OwJf17bcpyu8Jlz6hUgLBjzFC2q0wIY37wPjcQ9irQavd9ttvtVkoBArjZCDYuQpLZSKvkXRkxwra69ifZ8BOaN/n21lhpK0aNTvnqFqn7dKoVbMWZ61xVq2jWtXb6oRjah2XAWWjqXfqfhzlxfKb) format('woff2');}
+
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .script{font-family:'Mrs Saint Delafield', cursive;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+
+@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.8s ease-in-out infinite}
+@keyframes sheen{0%,70%{transform:translateX(-60px)}100%{transform:translateX(260px)}}.sheen{animation:sheen 4.5s ease-in-out infinite}
+</style>
+<defs>
+<path id="petal" d="M0 0C3-5 9-7 13-4C15-2 14 1 13 2C9 6 3 5 0 0Z" fill="#09090b"/><clipPath id="r"><rect width="194" height="36" rx="4"/></clipPath><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g clip-path="url(#r)">
+<rect width="194" height="36" fill="#111113"/>
+<rect width="36" height="36" fill="#f472b6"/>
+<g transform="translate(8.0 8.0) scale(0.8333333333333334)"><path fill="#09090b" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></g>
+<rect class="sheen" x="0" y="0" width="50" height="36" fill="url(#sh)"/>
+</g>
+<rect x=".5" y=".5" width="193" height="35" rx="3.5" fill="none" stroke="#ffffff" stroke-opacity=".16"/>
+<text x="50" y="23" class="mono" font-size="12" fill="#fafafa" text-anchor="start" letter-spacing="2" font-weight="500">REPOSITORIES</text>
+<g class="arrow"><text x="182" y="23.5" class="mono" font-size="13" fill="#f472b6" text-anchor="end">↗</text></g>
+</svg>

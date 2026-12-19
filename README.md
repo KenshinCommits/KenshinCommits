@@ -2,7 +2,7 @@
 
 <a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/hero.svg" width="100%" alt="Rithwik Chendra Thummanapally (@KenshinCommits), Full-Stack &amp; Systems Engineer. CS undergrad at MLRIT and student mentor at CIE." /></a>
 
-<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="44" alt="Portfolio" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
+<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>&nbsp;<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>&nbsp;<a href="https://github.com/KenshinCommits?tab=repositories"><img src="./assets/btn-github.svg" height="36" alt="Repositories" /></a>
 
 </div>
 
@@ -42,4 +42,8 @@
 
 <br/><br/>
 
-<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/contact.svg" width="100%" alt="Contact: find me on LinkedIn." /></a>
+<img src="./assets/contact.svg" width="100%" alt="Contact: say hi. Links below." />
+
+<p align="center">
+  <a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="36" alt="Portfolio" /></a>&nbsp;<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/btn-linkedin.svg" height="36" alt="LinkedIn" /></a>&nbsp;<a href="https://github.com/KenshinCommits?tab=repositories"><img src="./assets/btn-github.svg" height="36" alt="Repositories" /></a>
+</p>
