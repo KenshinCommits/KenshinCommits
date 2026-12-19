@@ -1,6 +1,6 @@
 name: profile-assets
 
-# Builds languages.svg with .github/scripts/profile_stats.py, then force-pushes them to the
+# Builds languages.svg and telemetry.svg with .github/scripts/profile_stats.py, then force-pushes them to the
 # `output` branch that README.md reads from.
 
 on:
@@ -35,7 +35,7 @@ jobs:
       - name: Install font tooling
         run: pip install fonttools brotli
 
-      - name: Generate languages
+      - name: Generate languages and telemetry
         env:
           GH_USER: ${{ github.repository_owner }}
           OUT_DIR: dist

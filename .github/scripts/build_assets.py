@@ -395,7 +395,7 @@ def main():
         "header-work.svg": header(1, "Selected work", "Built slowly, made with care.", "03 featured", 11),
         "header-builds.svg": header(2, "More builds", "Shipped for campus and hackathons.", "03 builds", 12),
         "header-stack.svg": header(3, "Core stack", "Tools I reach for first.", "10 core", 13),
-        "header-activity.svg": header(4, "Languages", "What the code is written in.", "live data", 14),
+        "header-activity.svg": header(4, "Telemetry", "What I have been shipping.", "live data", 14),
         "stack.svg": stack(),
         "contact.svg": contact(),
         "btn-portfolio.svg": badge_button("Portfolio", "portfolio"),

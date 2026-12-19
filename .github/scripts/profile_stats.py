@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render languages.svg for the profile README.
+"""Render languages.svg and telemetry.svg for the profile README.
 
 Runs in GitHub Actions. Data comes from the GitHub GraphQL API.
 
@@ -15,9 +15,11 @@ import datetime as dt
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 
-from svgkit import CHALK, INK, MUTE, PAPER, SAKURA, svg, t
+from svgkit import BLUSH, CHALK, HAIR, INK, MUTE, PAPER, SAKURA, svg, t
 
 USER = os.environ.get("GH_USER", "KenshinCommits")
 OUT = os.environ.get("OUT_DIR", "dist")
@@ -97,6 +99,118 @@ def render_languages(totals, stamp):
     return svg(W, h, f"Top languages ({SCOPE}): {desc}", body, css)
 
 
+def rest(path, tries=4):
+    """GET from the REST API, waiting out the search rate limit (30 requests a minute)."""
+    req = urllib.request.Request(
+        "https://api.github.com/" + path,
+        headers={"Authorization": f"bearer {TOKEN}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "profile-stats"},
+    )
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429) or attempt == tries - 1:
+                raise
+            reset = e.headers.get("Retry-After") or (int(e.headers.get("X-RateLimit-Reset", 0)) - time.time())
+            time.sleep(min(max(float(reset), 5), 65))
+
+
+def fetch_activity(today):
+    """A year of public commits and pull requests, counted from the search API. The
+    profile's contribution calendar is hidden, so it cannot be read; search still can."""
+    since = (today - dt.timedelta(days=364)).isoformat()
+    per_day, page = {}, 1
+    while page <= 10:  # search serves at most 1,000 results per query
+        r = rest(f"search/commits?q=author:{USER}+committer-date:>={since}"
+                 f"&sort=committer-date&order=desc&per_page=100&page={page}")
+        for item in r["items"]:
+            d = item["commit"]["committer"]["date"][:10]
+            per_day[d] = per_day.get(d, 0) + 1
+        if len(r["items"]) < 100:
+            break
+        page += 1
+    commits = sum(per_day.values())
+    prs = rest(f"search/issues?q=author:{USER}+type:pr+created:>={since}&per_page=1")["total_count"]
+    days = [((today - dt.timedelta(days=i)).isoformat(),) for i in range(364, -1, -1)]
+    days = [(d, per_day.get(d, 0)) for (d,) in days]
+    return {"commits": commits, "prs": prs}, days
+
+
+def streaks(days):
+    counts = [n for _, n in days]
+    longest = run = 0
+    for n in counts:
+        run = run + 1 if n else 0
+        longest = max(longest, run)
+    # today may still be empty: the streak is alive if it ran through yesterday
+    i = len(counts) - 1
+    if i >= 0 and counts[i] == 0:
+        i -= 1
+    current = 0
+    while i >= 0 and counts[i]:
+        current += 1
+        i -= 1
+    return current, longest
+
+
+def render_telemetry(c, days, stamp):
+    h = 300
+    current, longest = streaks(days)
+    stats = [
+        ("COMMITS", f"{c['commits']:,}", "LAST 12 MONTHS"),
+        ("CURRENT STREAK", f"{current}", "DAYS IN A ROW"),
+        ("LONGEST STREAK", f"{longest}", "DAYS, LAST 12 MONTHS"),
+        ("PULL REQUESTS", f"{c['prs']:,}", "LAST 12 MONTHS"),
+    ]
+    tiles, tw = [], (W - 72) / 4
+    for i, (label, value, note) in enumerate(stats):
+        x = 36 + i * tw
+        if i:
+            tiles.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="64" y2="148" stroke="#ffffff" stroke-opacity=".08"/>')
+        px = x + (0 if i == 0 else 18)
+        tiles.append(t(px, 80, f"{i + 1:02d} // {label}", size=9, fill=SAKURA, extra=' letter-spacing="1.3"'))
+        tiles.append(t(px - 2, 128, value, cls="serif", size=46, fill=CHALK))
+        tiles.append(t(px, 146, note, size=8.5, extra=' letter-spacing="1.1"'))
+
+    # 60-day activity: one sakura bar per day, rising from a shared baseline
+    last = days[-60:]
+    peak = max((n for _, n in last), default=0) or 1
+    x0, base, ph = 36, 262, 56
+    step = (W - 72) / len(last)
+    bw = max(step - 3, 2)
+    bars = []
+    for i, (date, n) in enumerate(last):
+        bh = max(ph * n / peak, 2 if n else 1)
+        fill = SAKURA if n == peak else (BLUSH if n else HAIR)
+        op = "1" if n == peak else (".55" if n else "1")
+        delay = i * 0.012
+        bars.append(f'<rect class="bar" style="animation-delay:{delay:.3f}s" x="{x0 + i * step:.2f}" y="{base - bh:.2f}" '
+                    f'width="{bw:.2f}" height="{bh:.2f}" rx="1.5" fill="{fill}" fill-opacity="{op}"><title>{date}: {n}</title></rect>')
+    css = (".bar{transform-box:fill-box;transform-origin:bottom;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}"
+           "@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}")
+    active = sum(1 for _, n in last if n)
+    body = f"""<defs><clipPath id="c"><rect width="{W}" height="{h}" rx="16"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="{W}" height="{h}" fill="{PAPER}"/>
+{t(36, 40, "TELEMETRY // LIVE", size=11, fill=SAKURA, extra=' letter-spacing="1.5"')}
+{t(W - 36, 40, f"PUBLIC REPOS · UPDATED {stamp} UTC", size=9, anchor="end", extra=' letter-spacing="1.1"')}
+{''.join(tiles)}
+<line x1="36" x2="{W - 36}" y1="170" y2="170" stroke="#ffffff" stroke-opacity=".08"/>
+{t(36, 190, "LAST 60 DAYS", size=9, extra=' letter-spacing="1.2"')}
+{t(W - 36, 190, f"COMMITS PER DAY · {active}/60 ACTIVE · PEAK {peak}", size=9, anchor="end", extra=' letter-spacing="1.2"')}
+{''.join(bars)}
+<line x1="36" x2="{W - 36}" y1="{base + .5}" y2="{base + .5}" stroke="#ffffff" stroke-opacity=".14"/>
+{t(36, base + 20, last[0][0][5:].replace("-", "."), size=9)}
+{t(W - 36, base + 20, last[-1][0][5:].replace("-", "."), size=9, anchor="end")}
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+</g>"""
+    label = (f"Telemetry: {stats[0][1]} public commits in the last year, current streak {current} days, "
+             f"longest {longest} days, {stats[3][1]} pull requests; {active} of the last 60 days active.")
+    return svg(W, h, label, body, css)
+
+
 def main():
     if not TOKEN:
         sys.exit("No token: set GITHUB_TOKEN or METRICS_TOKEN")
@@ -114,6 +228,22 @@ def main():
     with open(os.path.join(OUT, "languages.svg"), "w", encoding="utf-8") as f:
         f.write(render_languages(totals, stamp))
     print(f"wrote languages.svg ({len(totals)} languages, {len(repos)} repos)")
+    try:
+        c, days = fetch_activity(now.date())
+    except urllib.error.URLError as e:  # keep the languages card even if search is down
+        # the output branch is rebuilt from scratch, so carry the last card over
+        print(f"::warning::telemetry not refreshed, keeping the last card: {e}")
+        url = f"https://raw.githubusercontent.com/{USER}/{USER}/output/telemetry.svg"
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r, \
+                    open(os.path.join(OUT, "telemetry.svg"), "wb") as f:
+                f.write(r.read())
+        except urllib.error.URLError:
+            pass
+        return
+    with open(os.path.join(OUT, "telemetry.svg"), "w", encoding="utf-8") as f:
+        f.write(render_telemetry(c, days, now.strftime("%Y-%m-%d %H:%M")))
+    print(f"wrote telemetry.svg ({c['commits']} commits, {c['prs']} PRs)")
 
 
 if __name__ == "__main__":

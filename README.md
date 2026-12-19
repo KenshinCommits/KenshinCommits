@@ -36,7 +36,9 @@
 
 <br/><br/>
 
-<img src="./assets/header-activity.svg" width="100%" alt="04 Languages: what the code is written in." />
+<img src="./assets/header-activity.svg" width="100%" alt="04 Telemetry: what I have been shipping." />
+
+<img src="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/telemetry.svg" width="100%" alt="Live telemetry: contributions, streaks, pull requests and the last 60 days of activity, built by this repo's GitHub Action" />
 
 <img src="https://raw.githubusercontent.com/KenshinCommits/KenshinCommits/output/languages.svg" width="100%" alt="Top languages by code size, built by this repo's GitHub Action" />
 
