@@ -100,16 +100,17 @@ def hero():
 
 <g class="r1">{t(40, 250, "(01) // HELLO", size=11, fill=SAKURA, extra=' letter-spacing="1.5"')}</g>
 <g class="r2">{t(40, 298, "Hi, I'm Rithwik,", cls="serif", size=38, fill=CHALK)}</g>
-<g class="r3">{t(40, 340, "a Software &", cls="italic", size=38, fill=CHALK)}
+<g class="r3">{t(40, 340, "a Full-Stack &", cls="italic", size=38, fill=CHALK)}
 {t(40, 382, "Systems Engineer.", cls="italic", size=38, fill=CHALK)}</g>
-<g class="r4">{t(40, 420, "Hackathon builds, air-gapped AI,", cls="sans", size=13)}
-{t(40, 440, "data pipelines and crafted interfaces.", cls="sans", size=13)}</g>
+<g class="r4">{t(40, 420, "CS undergrad at MLRIT, student mentor at CIE.", cls="sans", size=13)}
+{t(40, 440, "Hackathon builds, campus tools in production,", cls="sans", size=13)}
+{t(40, 460, "data pipelines and crafted interfaces.", cls="sans", size=13)}</g>
 
 <g class="r2">{t(1160, 250, "(02) // FIELD NOTES", size=11, fill=SAKURA, anchor="end", extra=' letter-spacing="1.5"')}</g>
 <g class="r3">
 {t(1160, 284, "SIH 2026  · SIH26117", size=12, fill=CHALK, anchor="end")}
 {t(1160, 310, "24H BUILD · CONVERGENCE 2K26", size=12, fill=CHALK, anchor="end")}
-{t(1160, 336, "E-SUMMIT · CIE MLRIT", size=12, fill=CHALK, anchor="end")}
+{t(1160, 336, "2ND RUNNER UP · PROJECT EXPO", size=12, fill=CHALK, anchor="end")}
 {t(1160, 362, "08 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
 </g>
 <g class="r4">{t(1160, 400, "剣心", cls="jp", size=40, fill=SAKURA, anchor="end", extra=' opacity=".75" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"')}</g>
@@ -125,8 +126,8 @@ def hero():
 {t(1160, 646, "© 2026 // KENSHINCOMMITS", size=10, anchor="end", extra=' letter-spacing="1.2"')}
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
-    return svg(w, h, "Rithwik Chendra Thummanapally (@KenshinCommits), Software & Systems Engineer. "
-               "Systems, full-stack, applied AI.", body, css, defs)
+    return svg(w, h, "Rithwik Chendra Thummanapally (@KenshinCommits), Full-Stack & Systems Engineer. "
+               "CS undergrad at MLRIT and student mentor at CIE.", body, css, defs)
 
 
 # ---------------------------------------------------------------- section header
@@ -263,42 +264,42 @@ def card_small(p):
 FEATURED = [
     dict(slug="synthora", n="01", title="Synthora", jp="合成", motif="pipeline", kind="data lab", cta="LIVE ↗",
          eyebrow="Built in 24h · Convergence 2K26 · VNR VJIET",
-         desc="Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon. "
-              "A Python data stack (Pandas, Scikit-learn) behind FastAPI, with a React + TypeScript UI.",
+         desc="Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon. A multi-stage ML "
+              "pipeline learns relationships in small patient samples and generates calibrated, privacy-safe cohorts.",
          tags=["Python", "Pandas", "Scikit-learn", "FastAPI", "React", "TypeScript"]),
-    dict(slug="sovra", n="02", title="SOVRA", jp="主権", motif="systems", kind="agentic AI", cta="REPO ↗",
+    dict(slug="equinox", n="02", title="The Equinox 2.0", jp="春分", motif="systems", kind="live event", cta="LIVE ↗",
+         eyebrow="CIE MLRIT · E-Summit 2026",
+         desc="Website and slot booking for MLRIT's Equinox festival. I built the scroll-journey landing page, "
+              "planet and SVG animations, registration flows, and the booking database with row-level security.",
+         tags=["Next.js", "GSAP", "Three.js", "Supabase", "PostgreSQL"]),
+    dict(slug="sovra", n="03", title="SOVRA", jp="主権", motif="systems", kind="agentic AI", cta="REPO ↗",
          eyebrow="Smart India Hackathon · SIH26117",
          desc="On-premise, air-gapped agentic AI workbench for confidential industrial workflows. "
               "Local RAG on Qdrant and a model router on Ollama. No data leaves the machine.",
          tags=["Python", "FastAPI", "Ollama", "Qdrant", "React", "TypeScript", "Tailwind"]),
-    dict(slug="fizzi", n="03", title="Fizzi", jp="泡", motif="interface", kind="3D commerce", cta="REPO ↗",
-         eyebrow="Full-stack · 3 apps · one API",
-         desc="AI-powered platform for a fictional craft soda brand: 3D storefront, CRM dashboard, one REST API. "
-              "Fulky, a Retell AI voice sales agent, turns shopper events into scored leads.",
-         tags=["Next.js", "React", "TypeScript", "Express", "MongoDB", "Socket.IO", "Retell AI"]),
 ]
 SMALL = [
-    dict(slug="sartorial", n="04", title="Sartorial", motif="interface", cta="LIVE ↗", eyebrow="AI fashion platform",
-         desc="Style DNA feed, Stylo AI chatbot on Groq (Llama 3.3 70B), WebAR try-on via Snap Camera Kit.",
+    dict(slug="sartorial", n="04", title="Sartorial", motif="interface", cta="LIVE ↗", eyebrow="2nd Runner Up · Project Expo",
+         desc="AI fashion platform: Style DNA feed, a streaming Llama 3.3 stylist and WebAR try-on.",
          tags=["React", "TypeScript", "Supabase"]),
-    dict(slug="equinox", n="05", title="Equinox 2.0", motif="interface", cta="LIVE ↗", eyebrow="CIE MLRIT · E-Summit 2026",
-         desc="Web developer: landing page, slot booking, database manager, RAG chatbot and animations.",
-         tags=["React", "RAG", "Supabase"]),
-    dict(slug="unimarket", n="06", title="UniMarket", motif="systems", cta="LIVE ↗", eyebrow="Campus P2P marketplace",
-         desc="Peer-to-peer marketplace for MLRIT students: roll-number role auth, an AI chatbot, email flows.",
+    dict(slug="fizzi", n="05", title="Fizzi", motif="interface", cta="LIVE ↗", eyebrow="Full-stack · 3 apps · one API",
+         desc="Craft soda brand: 3D storefront, CRM with lead scoring, and an AI voice sales agent.",
+         tags=["Next.js", "Express", "MongoDB"]),
+    dict(slug="monolith", n="06", title="Monolith", motif="systems", cta="PORTFOLIO ↗", eyebrow="Local-first desktop app",
+         desc="macOS workspace of glass widgets with a headless Claude Code assistant and Ollama fallback.",
+         tags=["Electron", "Next.js", "Python"]),
+    dict(slug="cube", n="07", title="Cube Solver", motif="interface", cta="PORTFOLIO ↗", eyebrow="3D · algorithms",
+         desc="Paint a real Rubik's Cube in 3D, validate it, then follow an animated two-phase solution.",
+         tags=["Three.js", "TypeScript", "Kociemba"]),
+    dict(slug="unimarket", n="08", title="UniMarket", motif="systems", cta="LIVE ↗", eyebrow="Runner-up · Workshop Carnival",
+         desc="Peer-to-peer marketplace for MLRIT students: roll-number auth, an AI chatbot, email flows.",
          tags=["Lyzr.ai", "Resend", "Auth"]),
-    dict(slug="placement", n="07", title="placementIQ", motif="pipeline", cta="REPO ↗", eyebrow="ML · data engineering",
-         desc="Placement readiness scoring: 5-CTE PostgreSQL features, Random Forest, hybrid rule + ML insights.",
-         tags=["PostgreSQL", "FastAPI", "Streamlit", "Docker"]),
-    dict(slug="shail", n="08", title="SHAIL", motif="systems", cta="REPO ↗", eyebrow="Desktop AI assistant",
-         desc="jarvis_master: system control, RAG memory, MCP integrations and native services on the desktop.",
-         tags=["Python", "MCP", "RAG"]),
 ]
 
 
 # ---------------------------------------------------------------- stack
-STACK = ["Java", "Python", "PostgreSQL", "UI/UX Design", "React", "Tailwind CSS", "FastAPI", "TCP / Sockets", "Git & Linux", "GSAP"]
-ALSO = "TypeScript · C · Next.js · Supabase · Pandas · Scikit-learn · Ollama · Docker · Vercel · Render"
+STACK = ["TypeScript", "React", "Next.js", "Python", "FastAPI", "Java", "PostgreSQL", "Supabase", "Tailwind CSS", "GSAP"]
+ALSO = "Scikit-learn · Pandas · Three.js · Electron · Ollama · Docker · C · UI/UX · Git & Linux · Vercel"
 
 
 def stack():
