@@ -287,13 +287,27 @@ STACK = ["TypeScript", "React", "Next.js", "Python", "FastAPI", "Java", "Postgre
 ALSO = "Scikit-learn · Pandas · Three.js · Electron · Ollama · Docker · C · UI/UX · Git & Linux · Vercel"
 
 
+def corner_sprig(art, aw, ah, sw=460):
+    """The site's CornerGrow: the sprig's trunk (top-centre of the art) is pinned to the
+    card's top-right corner; it unfurls from a tight bud, swings down into place, then sways.
+    SMIL with fill="freeze", so renderers without animation show the settled pose."""
+    sh = sw * ah / aw
+    tx, ty = sw * 0.5, sh * 0.014  # trunk point inside the art, as on the site
+    ease = 'calcMode="spline" keyTimes="0;1" keySplines=".2 .8 .2 1"'
+    return f"""<g transform="translate({W} 0)">
+<g transform="rotate(48)"><animateTransform attributeName="transform" type="rotate" values="92;48" dur="2.6s" fill="freeze" {ease}/>
+<g><animateTransform attributeName="transform" type="rotate" values="0;2.2;0;-1.4;0" dur="8s" begin="2.6s" repeatCount="indefinite"/>
+<g transform="scale(1)"><animateTransform attributeName="transform" type="scale" values=".08;1" dur="2.6s" fill="freeze" {ease}/>
+<animate attributeName="opacity" values="0;1" dur="1s" fill="freeze"/>
+<image href="{art}" x="{-tx:.1f}" y="{-ty:.1f}" width="{sw}" height="{sh:.1f}"/>
+</g></g></g></g>"""
+
+
 def stack():
     h = 360
     art, (aw, ah) = image_uri("stack-corner.webp", max_w=760, quality=80)
     css = """
 @keyframes in{0%,100%{fill:#ffffff;fill-opacity:.1}50%{fill:#f472b6;fill-opacity:.7}}
-@keyframes breathe{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.025)}}
-.art{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
 """ + "".join(f".i{i} line{{animation:in 5s ease-in-out {i * 0.5:.1f}s infinite}}" for i in range(10))
     rows = []
     for i, name in enumerate(STACK):
@@ -306,8 +320,7 @@ def stack():
 <radialGradient id="fade" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="{PAPER}" stop-opacity="0"/><stop offset="1" stop-color="{PAPER}"/></radialGradient></defs>
 <g clip-path="url(#c)">
 <rect width="{W}" height="{h}" fill="{PAPER}"/>
-<g class="art"><image href="{art}" x="520" y="20" width="{aw * 0.5:.0f}" height="{ah * 0.5:.0f}" opacity=".95" style="mix-blend-mode:lighten"/></g>
-<rect x="520" y="20" width="{aw * 0.5:.0f}" height="{ah * 0.5:.0f}" fill="url(#fade)"/>
+{corner_sprig(art, aw, ah)}
 {t(30, 40, "CORE STACK // TOOLS I REACH FOR FIRST", size=11, extra=' letter-spacing="1.4"')}
 {''.join(rows)}
 {t(30, h - 26, "ALSO // " + ALSO, size=11, fill=MUTE)}
@@ -336,14 +349,14 @@ def contact():
 {t(36, 52, "(05) // CONTACT", size=12, fill=SAKURA, extra=' letter-spacing="1.6"')}
 {t(32, 150, "Let's build", cls="serif", size=76, fill=CHALK)}
 {t(32, 222, "something memorable.", cls="italic", size=76, fill=CHALK)}
-{t(36, 278, "rithwikthummana826@gmail.com", size=16, fill=CHALK)}
-<rect class="ul" x="36" y="288" width="{len('rithwikthummana826@gmail.com') * 9.6:.0f}" height="1.5" fill="{SAKURA}"/>
+{t(36, 278, "linkedin.com/in/rithwik-t-888326314 ↗", size=16, fill=CHALK)}
+<rect class="ul" x="36" y="288" width="{len('linkedin.com/in/rithwik-t-888326314 ↗') * 9.6:.0f}" height="1.5" fill="{SAKURA}"/>
 <line x1="36" x2="{W - 36}" y1="322" y2="322" stroke="#ffffff" stroke-opacity=".1"/>
 {t(36, 350, "© 2026 // RITHWIK CHENDRA THUMMANAPALLY", size=10, extra=' letter-spacing="1.2"')}
 {t(W - 36, 350, "DESIGNED & BUILT FROM FIRST PRINCIPLES", size=10, anchor="end", extra=' letter-spacing="1.2"')}
 <rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
-    return svg(W, h, "Let's build something memorable. rithwikthummana826@gmail.com", body, css)
+    return svg(W, h, "Let's build something memorable. Find me on LinkedIn.", body, css)
 
 
 def button(label, w=200):
@@ -368,7 +381,6 @@ def main():
         "contact.svg": contact(),
         "btn-portfolio.svg": button("Portfolio"),
         "btn-linkedin.svg": button("LinkedIn"),
-        "btn-email.svg": button("Email"),
     }
     for p in FEATURED:
         files[f"card-{p['slug']}.svg"] = card_feature(p)

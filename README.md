@@ -2,7 +2,7 @@
 
 <a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/hero.svg" width="100%" alt="Rithwik Chendra Thummanapally (@KenshinCommits), Full-Stack &amp; Systems Engineer. CS undergrad at MLRIT and student mentor at CIE." /></a>
 
-<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="44" alt="Portfolio" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="mailto:rithwikthummana826@gmail.com"><img src="./assets/btn-email.svg" height="44" alt="Email" /></a>
+<a href="https://rithwik-portfolio-ochre.vercel.app/"><img src="./assets/btn-portfolio.svg" height="44" alt="Portfolio" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/btn-linkedin.svg" height="44" alt="LinkedIn" /></a>
 
 </div>
 
@@ -42,4 +42,4 @@
 
 <br/><br/>
 
-<a href="mailto:rithwikthummana826@gmail.com"><img src="./assets/contact.svg" width="100%" alt="Let's build something memorable. rithwikthummana826@gmail.com" /></a>
+<a href="https://www.linkedin.com/in/rithwik-t-888326314/"><img src="./assets/contact.svg" width="100%" alt="Let's build something memorable. Find me on LinkedIn." /></a>
