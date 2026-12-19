@@ -33,12 +33,14 @@ FAMILIES = {
     "Instrument Serif": "InstrumentSerif-Regular.ttf",
     "Instrument Serif Italic": "InstrumentSerif-Italic.ttf",
     "JetBrains Mono": "JetBrainsMono.ttf",
+    "Mrs Saint Delafield": "MrsSaintDelafield-Regular.ttf",
 }
 STACKS = {
     "display": "'Anton', Impact, sans-serif",
     "serif": "'Instrument Serif', Georgia, serif",
     "italic": "'Instrument Serif Italic', Georgia, serif",
     "mono": "'JetBrains Mono', ui-monospace, Menlo, monospace",
+    "script": "'Mrs Saint Delafield', cursive",
 }
 
 _cache = {}
@@ -86,7 +88,8 @@ def _text_by_family(body):
     for m in re.finditer(r'<text[^>]*class="([^"]*)"[^>]*>(.*?)</text>', body, re.S):
         classes, inner = m.group(1).split(), unescape(re.sub(r"<[^>]+>", "", m.group(2)))
         for cls, fam in (("display", "Anton"), ("serif", "Instrument Serif"),
-                         ("italic", "Instrument Serif Italic"), ("mono", "JetBrains Mono")):
+                         ("italic", "Instrument Serif Italic"), ("mono", "JetBrains Mono"),
+                         ("script", "Mrs Saint Delafield")):
             if cls in classes:
                 used[fam] = used.get(fam, "") + inner
     return used
@@ -102,6 +105,7 @@ def svg(w, h, label, body, css="", defs=""):
     .serif{{font-family:{STACKS['serif']};}}
     .italic{{font-family:{STACKS['italic']};}}
     .mono{{font-family:{STACKS['mono']};}}
+    .script{{font-family:{STACKS['script']};}}
     .sans{{font-family:{SANS};}}
     @media (prefers-reduced-motion: reduce){{*{{animation:none!important;}}}}
 """

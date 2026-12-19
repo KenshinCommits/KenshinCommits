@@ -48,82 +48,88 @@ def petals(n, w, h, seed, scale=(0.6, 1.2), dur=(9, 16), opacity=0.85):
 
 
 # ---------------------------------------------------------------- hero
+# The portfolio's own hero: pagoda line-art scene, drifting clouds, twinkling stars,
+# the glass headline panel and the handwritten signature (src/components/Hero.tsx).
+SCENE_W, SCENE_H = 2678, 1342
+CLOUDS = {"cloud-1": (359, 222, 334, 124), "cloud-2": (1042, 103, 277, 106),
+          "cloud-3": (2054, 251, 252, 104), "cloud-4": (2538, 271, 140, 95)}
+STARS = [(420, 210, CHALK), (880, 330, CHALK), (1300, 140, SAKURA), (2020, 120, CHALK), (2390, 180, SAKURA), (760, 470, CHALK)]
+HEADLINE = ["Hi, I'm Rithwik", "Chendra Thummanapally,", "a Full-Stack & Systems", "Engineer."]
+
+
 def hero():
-    w, h = 1200, 675
-    plate, (pw, ph) = image_uri("samurai-plate.webp", max_w=1100, quality=80)
-    ih = 610
-    iw = round(pw * ih / ph)
-    ix = (w - iw) // 2
-    pcss, pels = petals(18, w, h, 1)
-    css = f"""
-{pcss}
-@keyframes bar{{from{{transform:scaleX(0)}}to{{transform:scaleX(1)}}}}
-.bar{{transform-box:fill-box;transform-origin:left;animation:bar 10s cubic-bezier(.2,.8,.2,1) infinite}}
-@keyframes bar{{0%{{transform:scaleX(1)}}2%{{transform:scaleX(0)}}32%,100%{{transform:scaleX(1)}}}}
-@keyframes head{{from{{transform:translateX(-400px)}}to{{transform:translateX(0)}}}}
-.head{{animation:head 10s cubic-bezier(.2,.8,.2,1) infinite}}
-@keyframes head{{0%{{transform:translateX(0)}}2%{{transform:translateX(-400px)}}32%,100%{{transform:translateX(0)}}}}
-@keyframes pulse{{0%,100%{{opacity:1}}50%{{opacity:.25}}}}
-.pulse{{animation:pulse 1.6s ease-in-out infinite}}
-@keyframes rise{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
-@keyframes reveal{{from{{opacity:0}}to{{opacity:1}}}}
-@keyframes breathe{{0%,100%{{opacity:.92}}50%{{opacity:1}}}}
-.plate{{animation:breathe 6s ease-in-out infinite}}
-@keyframes ready{{0%{{opacity:1}}2%,30%{{opacity:0}}36%,100%{{opacity:1}}}}
-.ready{{animation:ready 10s linear infinite}}
-@keyframes load{{0%{{opacity:0}}2%,30%{{opacity:1}}36%,100%{{opacity:0}}}}
-.load{{animation:load 10s linear infinite}}
+    w, h = 1200, 640
+    k = w / SCENE_W
+    sy = h - SCENE_H * k  # scene sits on the bottom edge, like xMidYMax
+    scene, _ = image_uri("hero-scene-dark.webp", max_w=1500, quality=74)
+    pcss, pels = petals(10, w, h, 1, scale=(0.6, 1.1), dur=(10, 17), opacity=.8)
+
+    clouds, ccss = [], []
+    for i, (name, (x, y, cw, ch)) in enumerate(CLOUDS.items()):
+        uri, _ = image_uri(f"{name}-dark.webp")
+        dx = 22 if i % 2 == 0 else -18
+        ccss.append(f"@keyframes c{i}{{0%,100%{{transform:translateX(0)}}50%{{transform:translateX({dx}px)}}}}"
+                    f".c{i}{{animation:c{i} {14 + i * 3}s ease-in-out infinite}}")
+        clouds.append(f'<g class="c{i}"><image href="{uri}" x="{x * k:.1f}" y="{sy + y * k:.1f}" width="{cw * k:.1f}" height="{ch * k:.1f}"/></g>')
+
+    stars = "".join(f'<circle class="tw" style="animation-delay:{i * .4:.1f}s" cx="{x * k:.1f}" cy="{sy + y * k:.1f}" r="1.6" fill="{c}"/>'
+                    for i, (x, y, c) in enumerate(STARS))
+
+    # glass headline panel, top-left
+    px, py, pw, lh = 40, 56, 470, 44
+    lines = "".join(t(px + 28, py + 54 + i * lh, ln, cls="italic", size=42, fill=CHALK, extra=' opacity=".9"' if i >= 2 else "")
+                    for i, ln in enumerate(HEADLINE))
+    ph = 54 + (len(HEADLINE) - 1) * lh + 30
+
+    # signature: outline writes in, ink fills, swash sweeps under, caption rises
+    cx, cy = 600, 452
+    css = pcss + "".join(ccss) + f"""
+@keyframes tw{{0%,100%{{opacity:1}}50%{{opacity:.15}}}}
+.tw{{animation:tw 3.2s ease-in-out infinite}}
+@keyframes write{{0%{{stroke-dashoffset:2600;fill-opacity:0}}28%{{stroke-dashoffset:0;fill-opacity:0}}38%,100%{{stroke-dashoffset:0;fill-opacity:1}}}}
+.sig{{stroke-dasharray:2600;animation:write 9s cubic-bezier(.45,0,.3,1) infinite}}
+@keyframes swash{{0%,30%{{stroke-dashoffset:1}}42%,100%{{stroke-dashoffset:0}}}}
+.swash{{stroke-dasharray:1;animation:swash 9s ease-out infinite}}
+@keyframes cap{{0%,40%{{opacity:0;transform:translateY(8px)}}48%,100%{{opacity:1;transform:none}}}}
+.cap{{animation:cap 9s ease-out infinite}}
+@keyframes cue{{0%{{transform:translateY(-100%)}}100%{{transform:translateY(200%)}}}}
+.cue{{animation:cue 2.2s ease-in-out infinite}}
+@keyframes drift{{0%,100%{{transform:translate(0,0)}}50%{{transform:translate(-6px,-3px)}}}}
+.scene{{animation:drift 16s ease-in-out infinite}}
 """
     defs = f"""{PETAL}
-<radialGradient id="vig" cx="50%" cy="48%" r="62%"><stop offset=".55" stop-color="{INK}" stop-opacity="0"/><stop offset="1" stop-color="{INK}"/></radialGradient>
-<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></linearGradient>
-<linearGradient id="fadeR" x1="1" x2="0"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></linearGradient>
-<linearGradient id="fadeB" y1="1" y2="0" x1="0" x2="0"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></linearGradient>
-<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-<clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>"""
-    grid = "".join(f'<line x1="{x}" x2="{x}" y1="0" y2="{h}" stroke="#ffffff" stroke-opacity=".06"/>' for x in (300, 900))
-    grid += "".join(f'<line x1="0" x2="{w}" y1="{y}" y2="{y}" stroke="#ffffff" stroke-opacity=".06"/>' for y in (64, 611))
-    grid += "".join(cross(x, y) for x in (40, 300, 900, 1160) for y in (64, 611))
-    bx0, bx1, by = 400, 800, 588
+<clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
+<linearGradient id="fadeB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{INK}"/><stop offset=".55" stop-color="{INK}" stop-opacity=".7"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></linearGradient>
+<radialGradient id="dim" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{INK}" stop-opacity=".72"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>"""
+    cap = "FULL-STACK & SYSTEMS ENGINEER"
+    capw = len(cap) * 8.9 + 52
     body = f"""<g clip-path="url(#frame)">
-<rect width="{w}" height="{h}" fill="#0a0a0a"/>
-<image class="plate" href="{plate}" x="{ix}" y="40" width="{iw}" height="{ih}" preserveAspectRatio="xMidYMid meet"/>
-<rect x="{ix}" y="40" width="90" height="{ih}" fill="url(#fadeL)"/>
-<rect x="{ix + iw - 90}" y="40" width="90" height="{ih}" fill="url(#fadeR)"/>
-<rect x="{ix}" y="{40 + ih - 120}" width="{iw}" height="120" fill="url(#fadeB)"/>
-<rect width="{w}" height="{h}" fill="url(#vig)"/>
-{grid}
-{t(40, 40, "SYSTEMS // FULL-STACK // APPLIED AI", size=11, extra=' letter-spacing="1.2"')}
-{t(600, 41, "RITHWIK CHENDRA THUMMANAPALLY", size=14, fill=CHALK, anchor="middle", extra=' letter-spacing="4.5"')}
-<circle class="pulse" cx="1000" cy="36" r="3.5" fill="{SAKURA}"/>
-{t(1160, 40, "ONLINE // @KENSHINCOMMITS", size=11, anchor="end", extra=' letter-spacing="1.2"')}
-
-<g class="r1">{t(40, 250, "(01) // HELLO", size=11, fill=SAKURA, extra=' letter-spacing="1.5"')}</g>
-<g class="r2">{t(40, 298, "Hi, I'm Rithwik,", cls="serif", size=38, fill=CHALK)}</g>
-<g class="r3">{t(40, 340, "a Full-Stack &", cls="italic", size=38, fill=CHALK)}
-{t(40, 382, "Systems Engineer.", cls="italic", size=38, fill=CHALK)}</g>
-<g class="r4">{t(40, 420, "CS undergrad at MLRIT, student mentor at CIE.", cls="sans", size=13)}
-{t(40, 440, "Hackathon builds, campus tools in production,", cls="sans", size=13)}
-{t(40, 460, "data pipelines and crafted interfaces.", cls="sans", size=13)}</g>
-
-<g class="r2">{t(1160, 250, "(02) // FIELD NOTES", size=11, fill=SAKURA, anchor="end", extra=' letter-spacing="1.5"')}</g>
-<g class="r3">
-{t(1160, 284, "SIH 2026  · SIH26117", size=12, fill=CHALK, anchor="end")}
-{t(1160, 310, "24H BUILD · CONVERGENCE 2K26", size=12, fill=CHALK, anchor="end")}
-{t(1160, 336, "2ND RUNNER UP · PROJECT EXPO", size=12, fill=CHALK, anchor="end")}
-{t(1160, 362, "06 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
-</g>
-<g class="r4">{t(1160, 400, "剣心", cls="jp", size=40, fill=SAKURA, anchor="end", extra=' opacity=".75" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"')}</g>
-
+<rect width="{w}" height="{h}" fill="{INK}"/>
+{stars}
+{''.join(clouds)}
+<g class="scene"><image href="{scene}" x="-6" y="{sy:.1f}" width="{w + 12}" height="{SCENE_H * k * (w + 12) / w:.1f}"/></g>
+<rect x="0" y="{h - 150}" width="{w}" height="150" fill="url(#fadeB)"/>
 {pels}
 
-<rect x="{bx0}" y="{by}" width="{bx1 - bx0}" height="2" fill="#ffffff" fill-opacity=".14"/>
-<rect class="bar" x="{bx0}" y="{by}" width="{bx1 - bx0}" height="2" fill="{CHALK}"/>
-<g class="head"><circle cx="{bx1}" cy="{by + 1}" r="7" fill="{SAKURA}" filter="url(#glow)"/><circle cx="{bx1}" cy="{by + 1}" r="3.2" fill="{SAKURA}"/></g>
-<g class="load">{t(600, by + 26, "INITIALIZING PAGODA ENVIRONMENT", size=10, anchor="middle", extra=' letter-spacing="1.5"')}</g>
-<g class="ready">{t(600, by + 26, "ENGINE READY // SCROLL TO ENTER", size=10, fill=CHALK, anchor="middle", extra=' letter-spacing="1.5"')}</g>
-{t(40, 646, "RITHWIK.DEV // SCROLL ↓", size=10, extra=' letter-spacing="1.2"')}
-{t(1160, 646, "© 2026 // KENSHINCOMMITS", size=10, anchor="end", extra=' letter-spacing="1.2"')}
+<g filter="url(#blur)" opacity=".9"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="{INK}" fill-opacity=".55"/></g>
+<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="{INK}" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="{px - 1}" y="{py - 1}" width="{pw + 2}" height="{ph + 2}" rx="23" fill="none" stroke="{SAKURA}" stroke-opacity=".08"/>
+{lines}
+
+<ellipse cx="{cx}" cy="{cy - 10}" rx="330" ry="120" fill="url(#dim)"/>
+<text class="script sig" x="{cx}" y="{cy}" font-size="150" text-anchor="middle" fill="{CHALK}" stroke="{CHALK}" stroke-width="1.2">Rithwik</text>
+<path class="swash" pathLength="1" d="M{cx - 150} {cy + 28} C{cx - 48} {cy + 14} {cx + 84} {cy + 13} {cx + 192} {cy + 24} C{cx + 216} {cy + 26} {cx + 228} {cy + 31} {cx + 222} {cy + 35}" fill="none" stroke="{SAKURA}" stroke-width="2.2" stroke-linecap="round"/>
+<g class="cap">
+<rect x="{cx - capw / 2:.0f}" y="{cy + 50}" width="{capw:.0f}" height="34" rx="17" fill="{INK}" fill-opacity=".8" stroke="{SAKURA}" stroke-opacity=".3"/>
+{t(cx, cy + 72, cap, size=13, fill=SAKURA, anchor="middle", extra=' letter-spacing="2.3" font-weight="500"')}
+</g>
+
+<line x1="40" x2="{w - 40}" y1="{h - 52}" y2="{h - 52}" stroke="#ffffff" stroke-opacity=".1"/>
+{t(40, h - 22, "RITHWIK.DEV", size=11, fill=CHALK, extra=' letter-spacing="2"')}
+<svg x="{w / 2 - 34:.0f}" y="{h - 37}" width="1" height="20" overflow="hidden"><rect width="1" height="20" fill="#ffffff" fill-opacity=".15"/><rect class="cue" width="1" height="10" fill="{CHALK}"/></svg>
+{t(w / 2 - 22, h - 22, "SCROLL", size=11, extra=' letter-spacing="2"')}
+{t(w - 40, h - 22, "@KENSHINCOMMITS", size=11, anchor="end", extra=' letter-spacing="2"')}
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
 </g>"""
     return svg(w, h, "Rithwik Chendra Thummanapally (@KenshinCommits), Full-Stack & Systems Engineer. "

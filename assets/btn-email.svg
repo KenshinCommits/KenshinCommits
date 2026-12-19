@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 44" width="200" height="44" role="img" aria-label="Email">
 <title>Email</title>
 <style>
-@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAALgABAAAAAABXgAAAKHAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AXBEICoMkgjsBNgIkAxILEgAEIAVyByAMBxvhAyAehU3ZM1b8kBS53V6zngriebdy3gc2u3CqEjMtXaRoRKxOquRAGN6KqEiv2cH8Isf6v9Ab9uBN3SW/gVB0LmAa6DcOqOx71geaWKJhIJrtjEivuFTdbGzfaYAAbgCAQhAMBAFMwkSQuob23XGiA9g2ACCASYIkilLPY/yQ6RMJIkKmddVX1mCAWqZ6A63pjAwkJ6pAgQtgECCKBi0HuKN6s/av7QnaP0kDBEAlqFcQxUAQnCjAjwbEUbNGjZ4uwN+X9eKJ4CBECgUo0WUNyECQe6DRdtSNFpR5LwAEAAVoG5iSrtNpAh44UTiIUq1esw692bZBUPsn7G/uuOmaK5+MgPsFseEJCE4AvIAJTADLAQAdAA2F6G4guqY5XW5ujvBAy3DXh7obw8e5WYOsAWZPs3s/q+e+ZwEbnkRNI9xwoIYtsQxT3DF1C8uwdHfr6LH1bPD2/ZG9LN3U5j4HE9nb7LvzaSvZq+uozccDAzZcMNfFypS5u+sFJ/z6vjrwakB2WmmlnVqSRs57OefGy36Zd9/Ghmr3K4UfbO8eYWEatjGcOt619VNSlySttStj7saCjV0X+X8wbfsuaelK+53Z+vt0RFZV25rGXzNf9XalGZNc082xhTPGD5o5vsE1st1UY0q2i7o5OXjY2xeLHHvOB9/vuHt358fBlWFDxtx9C+A/AVSB/nd/re8gz7I/Tk37Abz+h7YBfJ82AxNUqnoFDhQAAq/KUr0JID3ldt5A9aavHMONMU17YCKAk3AaAAKmDGpoiO5C4QGlQcANj6o+gp405Hu9MEnQ1QijzDDeEFP1MsIYo4w2XbPphhhvjGG6mmSCISbSAMAeIedQyStiN30lAA==) format('woff2');}
+@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAALgABAAAAAABXgAAAKIAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AXBEICoMkgjsBNgIkAxILEgAEIAVyByAMBxvhAyAeg217qTiSpMiZb9ZTQTzvVs77wGYXTk1jKqWL9CJeJ1Vy8PB2e/d3iXeS5M1bliVFB5QHHnJJghG31f+F3rAHb+ou+Q2EonMB00C/cUBl37M+0MQSDQPRbGdEesWl6mZj+04DBLgBAEUIgxBgChNBpoa2XXHSAbYNAAgwJUiiKPU89kFTxxNEhEzr0VtWYUCdqifQJp2RSk6qAgUXYBAQRYPWI3CLtmzU/rU8QfskDRCA6tQriGIQwkkBPxqIo44RI6cK8PdlvXgiHEKkUEAlXVaBVJAHNG1HXS0o814ACAAFtA1MSdfpmoAHJ8UhSrV6zdqVjbYNgto+YX9zy3VXXPpEBO4X8sMTCCcAL2CCcWApAKAD0Ciiu4FkTXO63Nwc4YGW4a4PdjeGjnGzBlj9zO5m1z5W9z3PAtY9iZpGuHEQw1ayDFPcMbOF1Vi6u3V023w6eOveyB6Wbmqzn4OJ7Gn23v60lVg7j9h4NDBg3TlzXaxMmb2zXnDMr/erfa/6ZaeVVtqpJWnk3C9nXXvZJ/P229hQ7X6p8IPt3S0sTMMWhlLHO7f5lNQpSWvTmVHL+oL1nRf4fzDl7b2odWfavtPb/D4ZkVXVsqrx1/RXPV1pxgTXVHN04bSxA6aPbXANbzXZmJTtom4+PnDI2xcLHLvOBt9tv3Nnx4fBlWGDRt1+C+A/AWrQ/+4t9R3gWfbHqWk/gNePDmwB+N5WGZhQvXoFDgqA4FVZaiOA9JTbeYPoSW85hhplirbAJMApnAZAYMpQQyPZheKB0iDgxqOqj6AnDfleL0wJOhtmhGnGGmSyHoYZZYSRpmo21SBjjTJEZxOMM8h4GgDsYXIOlbwkdtOXAw==) format('woff2');}
 
     .display{font-family:'Anton', Impact, sans-serif;}
     .serif{font-family:'Instrument Serif', Georgia, serif;}
     .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
     .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .script{font-family:'Mrs Saint Delafield', cursive;}
     .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
     @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
