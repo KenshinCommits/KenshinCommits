@@ -273,12 +273,12 @@ SMALL = [
     dict(slug="sartorial", n="04", title="Sartorial", kind="AI styling", cta="LIVE ↗", eyebrow="2nd Runner Up · Project Expo",
          desc="AI fashion platform: Style DNA feed, a streaming Llama 3.3 stylist and WebAR try-on.",
          tags=["React", "TypeScript", "Supabase"]),
-    dict(slug="sovra", n="05", title="SOVRA", kind="agentic AI", cta="REPO ↗", eyebrow="Smart India Hackathon · SIH26117",
-         desc="Air-gapped agentic AI workbench: local RAG on Qdrant and a model router on Ollama.",
-         tags=["Python", "FastAPI", "Ollama", "Qdrant"]),
-    dict(slug="cube", n="06", title="Cube Solver", kind="3D solver", cta="LIVE ↗", eyebrow="3D · algorithms",
+    dict(slug="cube", n="05", title="Cube Solver", kind="3D solver", cta="LIVE ↗", eyebrow="3D · algorithms",
          desc="Paint a real Rubik's Cube in 3D, validate it, then follow an animated two-phase solution.",
          tags=["Three.js", "TypeScript", "Kociemba"]),
+    dict(slug="sovra", n="06", title="SOVRA", kind="agentic AI", cta="REPO ↗", eyebrow="Smart India Hackathon · SIH26117",
+         desc="Air-gapped agentic AI workbench: local RAG on Qdrant and a model router on Ollama.",
+         tags=["Python", "FastAPI", "Ollama", "Qdrant"]),
 ]
 
 

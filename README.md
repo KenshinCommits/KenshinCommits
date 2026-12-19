@@ -22,10 +22,10 @@
 
 <p align="center">
   <a href="https://sartorial-hackathon-tau.vercel.app/"><img src="./assets/card-sartorial.svg" width="49%" alt="Sartorial: AI fashion platform, 2nd Runner Up at Project Expo. Style DNA feed, streaming Llama 3.3 stylist and WebAR try-on." /></a>
-  <a href="https://github.com/KenshinCommits/SOVRA"><img src="./assets/card-sovra.svg" width="49%" alt="SOVRA: on-premise, air-gapped agentic AI workbench for confidential industrial workflows (SIH26117). Local RAG on Qdrant, model router on Ollama." /></a>
+  <a href="https://rubiks-cube-solver-jet.vercel.app/"><img src="./assets/card-cube.svg" width="49%" alt="Cube Solver: paint a real Rubik's Cube in 3D, validate it and follow an animated two-phase solution." /></a>
 </p>
 <p align="center">
-  <a href="https://rubiks-cube-solver-jet.vercel.app/"><img src="./assets/card-cube.svg" width="49%" alt="Cube Solver: paint a real Rubik's Cube in 3D, validate it and follow an animated two-phase solution." /></a>
+  <a href="https://github.com/KenshinCommits/SOVRA"><img src="./assets/card-sovra.svg" width="49%" alt="SOVRA: on-premise, air-gapped agentic AI workbench for confidential industrial workflows (SIH26117). Local RAG on Qdrant, model router on Ollama." /></a>
 </p>
 
 <br/>
