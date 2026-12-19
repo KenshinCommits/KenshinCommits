@@ -25,8 +25,7 @@
   <a href="https://fizzy-mocha.vercel.app/"><img src="./assets/card-fizzi.svg" width="49%" alt="Fizzi: craft soda brand platform with a 3D storefront, CRM with lead scoring and an AI voice sales agent." /></a>
 </p>
 <p align="center">
-  <a href="https://rithwik-portfolio-ochre.vercel.app/#work"><img src="./assets/card-monolith.svg" width="49%" alt="Monolith: local-first macOS workspace with a headless Claude Code assistant and Ollama fallback." /></a>
-  <a href="https://rithwik-portfolio-ochre.vercel.app/#work"><img src="./assets/card-cube.svg" width="49%" alt="Cube Solver: paint a real Rubik's Cube in 3D, validate it and follow an animated two-phase solution." /></a>
+  <a href="https://rubiks-cube-solver-jet.vercel.app/"><img src="./assets/card-cube.svg" width="49%" alt="Cube Solver: paint a real Rubik's Cube in 3D, validate it and follow an animated two-phase solution." /></a>
 </p>
 
 <br/>

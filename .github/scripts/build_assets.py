@@ -111,7 +111,7 @@ def hero():
 {t(1160, 284, "SIH 2026  · SIH26117", size=12, fill=CHALK, anchor="end")}
 {t(1160, 310, "24H BUILD · CONVERGENCE 2K26", size=12, fill=CHALK, anchor="end")}
 {t(1160, 336, "2ND RUNNER UP · PROJECT EXPO", size=12, fill=CHALK, anchor="end")}
-{t(1160, 362, "07 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
+{t(1160, 362, "06 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
 </g>
 <g class="r4">{t(1160, 400, "剣心", cls="jp", size=40, fill=SAKURA, anchor="end", extra=' opacity=".75" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"')}</g>
 
@@ -148,33 +148,6 @@ def header(num, label, title, note, seed):
 <line x1="0" x2="{W}" y1="{h - 10}" y2="{h - 10}" stroke="#ffffff" stroke-opacity=".12"/>
 <g class="dot"><circle cx="30" cy="{h - 10}" r="3" fill="{SAKURA}"/></g>"""
     return svg(W, h, f"{num:02d} {label}: {title}", body, css)
-
-
-# ---------------------------------------------------------------- motifs (from the portfolio's ProjectCard)
-def motif(kind, x, y, s):
-    g = f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{CHALK}" stroke-opacity=".55" stroke-width="{1 / s:.2f}">'
-    if kind == "systems":
-        g += ('<rect x="62" y="14" width="36" height="20"/><rect x="16" y="56" width="36" height="20"/>'
-              '<rect x="62" y="56" width="36" height="20"/><rect x="108" y="56" width="36" height="20"/>'
-              '<rect class="dash" x="52" y="94" width="56" height="14" stroke-dasharray="2 3"/>'
-              '<path d="M80 34V56M80 34L34 56M80 34L126 56M34 76L66 94M80 76V94M126 76L94 94"/></g>')
-        path = "M80 34L34 56L34 76L66 94"
-    elif kind == "pipeline":
-        g += ('<circle cx="24" cy="60" r="10"/><circle cx="66" cy="38" r="10"/><circle cx="66" cy="82" r="10"/>'
-              '<circle cx="108" cy="60" r="10"/><rect x="128" y="50" width="20" height="20"/>'
-              '<path d="M34 56L56 42M34 64L56 78M76 42L98 56M76 78L98 64M118 60H128"/>'
-              '<path class="dash" d="M14 100C50 110 110 110 148 96" stroke-dasharray="2 3"/></g>')
-        path = "M24 60L66 38L108 60L138 60"
-    else:
-        g += ('<rect x="18" y="14" width="124" height="92"/><path d="M18 26H142M44 26V106"/>'
-              '<path d="M54 38H110M54 46H96"/><rect x="54" y="58" width="38" height="36"/>'
-              '<rect x="98" y="58" width="34" height="16"/><rect class="dash" x="98" y="78" width="34" height="16" stroke-dasharray="2 3"/>'
-              '<path d="M24 34H38M24 42H36M24 50H38"/></g>')
-        path = "M132 20L110 38L73 76L115 86"
-    # a sakura pulse travels the motif's main path
-    g += (f'<g transform="translate({x} {y}) scale({s})"><circle r="{2.6 / s * 1.4:.2f}" fill="{SAKURA}">'
-          f'<animateMotion dur="5s" repeatCount="indefinite" path="{path}" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>')
-    return g
 
 
 CARD_CSS = f"""
@@ -217,78 +190,92 @@ def wrap(text, n):
     return lines + [cur]
 
 
+SHADE = ('<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">'
+         '<stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>')
+
+
+def shot(p, x, y, w, h, label_size=9, label=True):
+    """Screenshot of the live site (or a diagram), cover-fitted into a framed box."""
+    uri, _ = image_uri(f"shot-{p['slug']}.webp", max_w=800, quality=78)
+    return (f'<clipPath id="s"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6"/></clipPath>'
+            f'<g clip-path="url(#s)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{INK}"/>'
+            f'<image href="{uri}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>'
+            + (f'<rect x="{x}" y="{y}" width="{w}" height="38" fill="url(#shade)"/>' if label else '') + '</g>'
+            f'<rect x="{x + .5}" y="{y + .5}" width="{w - 1}" height="{h - 1}" rx="6" fill="none" stroke="#ffffff" stroke-opacity=".12"/>'
+            + (t(x + 12, y + 22, "PREVIEW // " + p["kind"].upper(), size=label_size, fill=CHALK, extra=' letter-spacing="1.2" opacity=".85"') if label else ''))
+
+
 def card_feature(p):
     css = CARD_CSS
-    lines = wrap(p["desc"], 64)
-    tags, end = pills(352, 168 + len(lines) * 21 + 14, p["tags"], 520)
-    h = max(300, end + 30)
-    desc = "".join(t(352, 168 + i * 21, ln, cls="sans", size=14, fill="#b4b4ba") for i, ln in enumerate(lines))
-    body = f"""<defs><clipPath id="c"><rect width="{W}" height="{h}" rx="16"/></clipPath>
-<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+    pw = 436  # preview is 436 x 272 (16:10) at the minimum card height
+    tx = pw + 40
+    lines = wrap(p["desc"], 46)
+    tags, end = pills(tx, 168 + len(lines) * 21 + 14, p["tags"], W - tx - 24)
+    h = max(14 + 272 + 52, end + 30)
+    desc = "".join(t(tx, 168 + i * 21, ln, cls="sans", size=14, fill="#b4b4ba") for i, ln in enumerate(lines))
+    body = f"""<defs><clipPath id="c"><rect width="{W}" height="{h}" rx="16"/></clipPath>{SHADE}</defs>
 <g clip-path="url(#c)">
 <rect width="{W}" height="{h}" fill="{PAPER}"/>
-<rect x="14" y="14" width="310" height="{h - 28}" fill="{INK}" stroke="#ffffff" stroke-opacity=".1"/>
-<rect x="14" y="14" width="310" height="{h - 28}" fill="url(#grid)"/>
-{motif(p["motif"], 54, 64, 1.45)}
-{t(26, 34, "PREVIEW // " + p["kind"].upper(), size=9, extra=' letter-spacing="1.2"')}
-{t(314, h - 24, p["n"], cls="display", size=64, fill="#ffffff", anchor="end", extra=' fill-opacity=".08"')}
+{shot(p, 14, 14, pw, 272, label=False)}
+{t(16, h - 22, "PREVIEW // " + p["kind"].upper(), size=10, extra=' letter-spacing="1.2"')}
+{t(pw + 14, h - 16, p["n"], cls="display", size=40, fill="#ffffff", anchor="end", extra=' fill-opacity=".1"')}
 {t(W - 30, 250, p["jp"], cls="jp", size=120, fill=SAKURA, anchor="end", extra=' opacity=".06" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"')}
-{t(352, 50, f"({p['n']}) // {p['eyebrow'].upper()}", size=11, fill=SAKURA, extra=' letter-spacing="1.3"')}
-{t(350, 116, p["title"], cls="serif", size=58, fill=CHALK)}
+{t(tx, 50, f"({p['n']}) // {p['eyebrow'].upper()}", size=11, fill=SAKURA, extra=' letter-spacing="1.3"')}
+{t(tx - 2, 116, p["title"], cls="serif", size=50, fill=CHALK)}
 {desc}
 {tags}
-{badge(W - 26, 30, p["cta"])}
+{badge(W - 26, 64, p["cta"])}
 <rect class="edge" x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="{SAKURA}"/>
 </g>"""
     return svg(W, h, f"{p['title']}: {p['desc']} Stack: {', '.join(p['tags'])}.", body, css)
 
 
 def card_small(p):
-    w, h = 440, 250
-    lines = wrap(p["desc"], 40)
-    desc = "".join(t(26, 122 + i * 19, ln, cls="sans", size=13, fill="#b4b4ba") for i, ln in enumerate(lines))
-    body = f"""<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="14"/></clipPath></defs>
+    w = 440
+    ih = 258  # 412 x 258 is 16:10
+    lines = wrap(p["desc"], 52)
+    y0 = 14 + ih
+    h = y0 + 128 + len(lines) * 19
+    desc = "".join(t(26, y0 + 98 + i * 19, ln, cls="sans", size=13, fill="#b4b4ba") for i, ln in enumerate(lines))
+    body = f"""<defs><clipPath id="c"><rect width="{w}" height="{h}" rx="14"/></clipPath>{SHADE}</defs>
 <g clip-path="url(#c)">
 <rect width="{w}" height="{h}" fill="{PAPER}"/>
-{motif(p["motif"], 318, 150, .62)}
-{t(26, 40, f"({p['n']}) // {p['eyebrow'].upper()}", size=10, fill=SAKURA, extra=' letter-spacing="1.2"')}
-{t(24, 92, p["title"], cls="serif", size=40, fill=CHALK)}
+{shot(p, 14, 14, w - 28, ih, label=False)}
+{t(26, y0 + 34, f"({p['n']}) // {p['eyebrow'].upper()}", size=10, fill=SAKURA, extra=' letter-spacing="1.2"')}
+{t(24, y0 + 74, p["title"], cls="serif", size=38, fill=CHALK)}
 {desc}
-{t(26, h - 26, "  ·  ".join(p["tags"]), size=11, fill=MUTE)}
-{badge(w - 20, 22, p["cta"])}
+{t(26, h - 22, "  ·  ".join(p["tags"]), size=11, fill=MUTE)}
+{badge(w - 20, y0 + 50, p["cta"])}
 <rect class="edge" x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="13.5" fill="none" stroke="{SAKURA}"/>
 </g>"""
     return svg(w, h, f"{p['title']}: {p['desc']} Stack: {', '.join(p['tags'])}.", body, CARD_CSS)
 
 
 FEATURED = [
-    dict(slug="synthora", n="01", title="Synthora", jp="合成", motif="pipeline", kind="data lab", cta="LIVE ↗",
+    dict(slug="synthora", n="01", title="Synthora", jp="合成", kind="data lab", cta="LIVE ↗",
          eyebrow="Built in 24h · Convergence 2K26 · VNR VJIET",
          desc="Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon. A multi-stage ML "
               "pipeline learns relationships in small patient samples and generates calibrated, privacy-safe cohorts.",
          tags=["Python", "Pandas", "Scikit-learn", "FastAPI", "React", "TypeScript"]),
-    dict(slug="equinox", n="02", title="The Equinox 2.0", jp="春分", motif="systems", kind="live event", cta="LIVE ↗",
+    dict(slug="equinox", n="02", title="The Equinox 2.0", jp="春分", kind="live event", cta="LIVE ↗",
          eyebrow="CIE MLRIT · E-Summit 2026",
          desc="Website and slot booking for MLRIT's Equinox festival. I built the scroll-journey landing page, "
               "planet and SVG animations, registration flows, and the booking database with row-level security.",
          tags=["Next.js", "GSAP", "Three.js", "Supabase", "PostgreSQL"]),
-    dict(slug="sovra", n="03", title="SOVRA", jp="主権", motif="systems", kind="agentic AI", cta="REPO ↗",
+    dict(slug="sovra", n="03", title="SOVRA", jp="主権", kind="agentic AI", cta="REPO ↗",
          eyebrow="Smart India Hackathon · SIH26117",
          desc="On-premise, air-gapped agentic AI workbench for confidential industrial workflows. "
               "Local RAG on Qdrant and a model router on Ollama. No data leaves the machine.",
          tags=["Python", "FastAPI", "Ollama", "Qdrant", "React", "TypeScript", "Tailwind"]),
 ]
 SMALL = [
-    dict(slug="sartorial", n="04", title="Sartorial", motif="interface", cta="LIVE ↗", eyebrow="2nd Runner Up · Project Expo",
+    dict(slug="sartorial", n="04", title="Sartorial", kind="AI styling", cta="LIVE ↗", eyebrow="2nd Runner Up · Project Expo",
          desc="AI fashion platform: Style DNA feed, a streaming Llama 3.3 stylist and WebAR try-on.",
          tags=["React", "TypeScript", "Supabase"]),
-    dict(slug="fizzi", n="05", title="Fizzi", motif="interface", cta="LIVE ↗", eyebrow="Full-stack · 3 apps · one API",
+    dict(slug="fizzi", n="05", title="Fizzi", kind="3D commerce", cta="LIVE ↗", eyebrow="Full-stack · 3 apps · one API",
          desc="Craft soda brand: 3D storefront, CRM with lead scoring, and an AI voice sales agent.",
          tags=["Next.js", "Express", "MongoDB"]),
-    dict(slug="monolith", n="06", title="Monolith", motif="systems", cta="PORTFOLIO ↗", eyebrow="Local-first desktop app",
-         desc="macOS workspace of glass widgets with a headless Claude Code assistant and Ollama fallback.",
-         tags=["Electron", "Next.js", "Python"]),
-    dict(slug="cube", n="07", title="Cube Solver", motif="interface", cta="PORTFOLIO ↗", eyebrow="3D · algorithms",
+    dict(slug="cube", n="06", title="Cube Solver", kind="3D solver", cta="LIVE ↗", eyebrow="3D · algorithms",
          desc="Paint a real Rubik's Cube in 3D, validate it, then follow an animated two-phase solution.",
          tags=["Three.js", "TypeScript", "Kociemba"]),
 ]
@@ -373,7 +360,7 @@ def main():
     files = {
         "hero.svg": hero(),
         "header-work.svg": header(1, "Selected work", "Built slowly, made with care.", "03 featured", 11),
-        "header-builds.svg": header(2, "More builds", "Shipped for campus and hackathons.", "04 builds", 12),
+        "header-builds.svg": header(2, "More builds", "Shipped for campus and hackathons.", "03 builds", 12),
         "header-stack.svg": header(3, "Core stack", "Tools I reach for first.", "10 core", 13),
         "header-activity.svg": header(4, "Languages", "What the code is written in.", "live data", 14),
         "stack.svg": stack(),
