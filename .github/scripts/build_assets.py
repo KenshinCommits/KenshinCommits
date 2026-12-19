@@ -54,7 +54,6 @@ SCENE_W, SCENE_H = 2678, 1342
 CLOUDS = {"cloud-1": (359, 222, 334, 124), "cloud-2": (1042, 103, 277, 106),
           "cloud-3": (2054, 251, 252, 104), "cloud-4": (2538, 271, 140, 95)}
 STARS = [(420, 210, CHALK), (880, 330, CHALK), (1300, 140, SAKURA), (2020, 120, CHALK), (2390, 180, SAKURA), (760, 470, CHALK)]
-HEADLINE = ["Hi, I'm Rithwik", "Chendra Thummanapally,", "a Full-Stack & Systems", "Engineer."]
 
 
 def hero():
@@ -75,14 +74,8 @@ def hero():
     stars = "".join(f'<circle class="tw" style="animation-delay:{i * .4:.1f}s" cx="{x * k:.1f}" cy="{sy + y * k:.1f}" r="1.6" fill="{c}"/>'
                     for i, (x, y, c) in enumerate(STARS))
 
-    # glass headline panel, top-left
-    px, py, pw, lh = 40, 56, 470, 44
-    lines = "".join(t(px + 28, py + 54 + i * lh, ln, cls="italic", size=42, fill=CHALK, extra=' opacity=".9"' if i >= 2 else "")
-                    for i, ln in enumerate(HEADLINE))
-    ph = 54 + (len(HEADLINE) - 1) * lh + 30
-
     # signature: outline writes in, ink fills, swash sweeps under, caption rises
-    cx, cy = 600, 452
+    cx, cy = 600, 420
     css = pcss + "".join(ccss) + f"""
 @keyframes tw{{0%,100%{{opacity:1}}50%{{opacity:.15}}}}
 .tw{{animation:tw 3.2s ease-in-out infinite}}
@@ -101,7 +94,7 @@ def hero():
 <clipPath id="frame"><rect width="{w}" height="{h}" rx="18"/></clipPath>
 <linearGradient id="fadeB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{INK}"/><stop offset=".55" stop-color="{INK}" stop-opacity=".7"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></linearGradient>
 <radialGradient id="dim" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{INK}" stop-opacity=".72"/><stop offset="1" stop-color="{INK}" stop-opacity="0"/></radialGradient>
-<filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="10"/></filter>"""
+"""
     cap = "FULL-STACK & SYSTEMS ENGINEER"
     capw = len(cap) * 8.9 + 52
     body = f"""<g clip-path="url(#frame)">
@@ -112,13 +105,15 @@ def hero():
 <rect x="0" y="{h - 150}" width="{w}" height="150" fill="url(#fadeB)"/>
 {pels}
 
-<g filter="url(#blur)" opacity=".9"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="{INK}" fill-opacity=".55"/></g>
-<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="22" fill="{INK}" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".1"/>
-<rect x="{px - 1}" y="{py - 1}" width="{pw + 2}" height="{ph + 2}" rx="23" fill="none" stroke="{SAKURA}" stroke-opacity=".08"/>
-{lines}
+<line x1="40" x2="{w - 40}" y1="64" y2="64" stroke="#ffffff" stroke-opacity=".1"/>
+<g class="hud">
+{t(40, 42, "(01) // HELLO, I'M", size=11, fill=SAKURA, extra=' letter-spacing="2"')}
+{t(w / 2, 42, "RITHWIK CHENDRA THUMMANAPALLY", size=13, fill=CHALK, anchor="middle", extra=' letter-spacing="4.5"')}
+{t(w - 40, 42, "CS @ MLRIT '29 · MENTOR @ CIE", size=11, anchor="end", extra=' letter-spacing="2"')}
+</g>
 
-<ellipse cx="{cx}" cy="{cy - 10}" rx="330" ry="120" fill="url(#dim)"/>
-<text class="script sig" x="{cx}" y="{cy}" font-size="150" text-anchor="middle" fill="{CHALK}" stroke="{CHALK}" stroke-width="1.2">Rithwik</text>
+<ellipse cx="{cx}" cy="{cy - 10}" rx="380" ry="140" fill="url(#dim)"/>
+<text class="script sig" x="{cx}" y="{cy}" font-size="170" text-anchor="middle" fill="{CHALK}" stroke="{CHALK}" stroke-width="1.2">Rithwik</text>
 <path class="swash" pathLength="1" d="M{cx - 150} {cy + 28} C{cx - 48} {cy + 14} {cx + 84} {cy + 13} {cx + 192} {cy + 24} C{cx + 216} {cy + 26} {cx + 228} {cy + 31} {cx + 222} {cy + 35}" fill="none" stroke="{SAKURA}" stroke-width="2.2" stroke-linecap="round"/>
 <g class="cap">
 <rect x="{cx - capw / 2:.0f}" y="{cy + 50}" width="{capw:.0f}" height="34" rx="17" fill="{INK}" fill-opacity=".8" stroke="{SAKURA}" stroke-opacity=".3"/>
