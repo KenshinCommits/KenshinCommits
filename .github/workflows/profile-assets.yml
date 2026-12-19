@@ -1,8 +1,8 @@
 name: profile-assets
 
-# Builds the contribution snake (Platane/snk) plus activity.svg and
-# languages.svg (.github/scripts/profile_stats.py), then force-pushes them
-# to the `output` branch that README.md reads from.
+# Builds ledger.svg (commit heatmap from repo history) and languages.svg
+# with .github/scripts/profile_stats.py, then force-pushes them to the
+# `output` branch that README.md reads from.
 
 on:
   schedule:
@@ -11,8 +11,9 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/snake.yml"
+      - ".github/workflows/profile-assets.yml"
       - ".github/scripts/**"
+      - "design/fonts/**"
 
 permissions:
   contents: write
@@ -32,27 +33,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate activity + languages
+      - name: Install font tooling
+        run: pip install fonttools brotli
+
+      - name: Generate ledger + languages
         env:
           GH_USER: ${{ github.repository_owner }}
           OUT_DIR: dist
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Optional: a fine-grained PAT (read-only Contents + Metadata on all
-          # your repos) so languages include private repos. Leave unset for
-          # public repos only.
+          # your repos) so private repos count too. Unset = public repos only.
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
           EXCLUDE_REPOS: "build-your-own-x"
           HIDE_LANGS: ""
-        # Runs before snk: the snk container writes dist/ as root.
         run: python .github/scripts/profile_stats.py
-
-      - name: Generate contribution snake
-        uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?palette=github-dark&color_snake=#FF4D6D&color_dots=#16161F,#4A1424,#8C1F3A,#D63356,#FF4D6D
-            dist/snake-light.svg?color_snake=#C9184A&color_dots=#EBEDF0,#FFD1DC,#FF9EB5,#FF4D6D,#C9184A
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

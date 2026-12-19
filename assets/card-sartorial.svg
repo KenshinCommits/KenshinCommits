@@ -1,46 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" role="img" aria-label="Sartorial — AI fashion platform: Style DNA feed, Stylo AI chatbot on Groq Llama 3.3-70B, WebAR try-on with Snap Camera Kit">
-  <title>Sartorial</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="440" height="170" rx="12"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Sartorial: Style DNA feed, Stylo AI chatbot on Groq (Llama 3.3 70B), WebAR try-on via Snap Camera Kit. Stack: React, TypeScript, Supabase.">
+<title>Sartorial: Style DNA feed, Stylo AI chatbot on Groq (Llama 3.3 70B), WebAR try-on via Snap Camera Kit. Stack: React, TypeScript, Supabase.</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="440" height="170" fill="url(#bg)"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#2A2A36"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#FF4D6D" opacity="0.2">
-      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5s" begin="0s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-120" y="0" width="120" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-120;-120;440" keyTimes="0;0.5;1" dur="7s" begin="0s" repeatCount="indefinite"/>
-    </rect>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <rect x="352" y="18" width="68" height="24" rx="12" fill="none" stroke="#FF4D6D"/>
-    <text x="386" y="34.5" text-anchor="middle" class="mono" font-size="12" fill="#FF4D6D">live ↗</text>
 
-    <text x="24" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#E6B450">AI FASHION PLATFORM</text>
-    <text x="24" y="66" class="sans" font-size="24" font-weight="800" fill="#EDEDF2">Sartorial</text>
-    <text x="24" y="96" class="sans" font-size="14" fill="#C4C4D0">4-pillar Style DNA feed, Stylo AI chatbot on Groq</text>
-    <text x="24" y="118" class="sans" font-size="14" fill="#8A8A9A">(Llama 3.3-70B), WebAR try-on via Snap Camera Kit.</text>
-    <text x="24" y="150" class="mono" font-size="12" fill="#FF4D6D">React · TypeScript · Supabase · PostgreSQL RLS</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="380,-12;410,182" dur="11s" begin="-3s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-3s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</style>
+<defs>
+
+</defs>
+<defs><clipPath id="c"><rect width="440" height="250" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="440" height="250" fill="#111113"/>
+<g transform="translate(318 150) scale(0.62)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="1.61"><rect x="18" y="14" width="124" height="92"/><path d="M18 26H142M44 26V106"/><path d="M54 38H110M54 46H96"/><rect x="54" y="58" width="38" height="36"/><rect x="98" y="58" width="34" height="16"/><rect class="dash" x="98" y="78" width="34" height="16" stroke-dasharray="2 3"/><path d="M24 34H38M24 42H36M24 50H38"/></g><g transform="translate(318 150) scale(0.62)"><circle r="5.87" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M132 20L110 38L73 76L115 86" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="40" class="mono" font-size="10" fill="#f472b6" text-anchor="start" letter-spacing="1.2">(04) // AI FASHION PLATFORM</text>
+<text x="24" y="92" class="serif" font-size="40" fill="#fafafa" text-anchor="start">Sartorial</text>
+<text x="26" y="122" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">Style DNA feed, Stylo AI chatbot on Groq</text><text x="26" y="141" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">(Llama 3.3 70B), WebAR try-on via Snap</text><text x="26" y="160" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">Camera Kit.</text>
+<text x="26" y="224" class="mono" font-size="11" fill="#8e8e93" text-anchor="start">React  ·  TypeScript  ·  Supabase</text>
+<rect x="341.6" y="22" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="355.6" cy="35" r="3" fill="#f472b6"/><text x="365.6" y="39.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">LIVE ↗</text>
+<rect class="edge" x=".5" y=".5" width="439" height="249" rx="13.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

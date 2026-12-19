@@ -1,11 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" role="img" aria-label="Portfolio">
-  <title>Portfolio</title>
-  <style>.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }</style>
-  <rect x="0.75" y="0.75" width="178.5" height="38.5" rx="19.25" fill="#0B0B10" stroke="#FF4D6D" stroke-width="1.5">
-    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="0s" repeatCount="indefinite"/>
-  </rect>
-  <circle cx="22" cy="20" r="4" fill="#FF4D6D">
-    <animate attributeName="r" values="3;4.5;3" dur="3s" begin="0s" repeatCount="indefinite"/>
-  </circle>
-  <text x="100" y="25" text-anchor="middle" class="mono" font-size="13" letter-spacing="1.5" fill="#EDEDF2">PORTFOLIO ↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 44" width="200" height="44" role="img" aria-label="Portfolio">
+<title>Portfolio</title>
+<style>
+@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAAMsABAAAAAABgQAAALUAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AbBEICoQYgxwBNgIkAxYLFgAEIAVyByAMBxtWBFGUD8ZZkB8J2WnR9RCNksdOchRBVTPL6tHSyMSkNbEMTC8fA78B+Ekvx6n/Yb2Rt7aU4vaJm3FtwAC3+6S5KUyjABMNNKDyDTSB/iL86Y8Poq/bJJXIIxS0GdHR2wUEGgCSEGqEQK6DTmLajHlL1SpApQII5HrpI+1o1mjvpqP7tdkH6C+k1XGFKtJFaSXmZgOx3rCYQqIO5wS6uMCceryhS9frs1P/f0x2KgYgIPVKX6KLKiHUSmghQw/pxI6dRwNfXz4WjYVq7fSTkKIQVxDribeQoW56BQFiuAkIkJCdr0a2vmAlmmkik3Qxw2zzLFK2tOv1lQqMLryHyu9e9qLnPesZT/+w4LcaolLRGCEHLdAIV+NVQAFkQghJkgSikGWtvEF1s0YN6xrX1bYuVjUsbG5YtXVPgzzWgEWpGNPKg4i8UIQXC8s27dNPIzvzs8+KF3/yiXTGxx8vv/gzKPs0v+jjnn5SrCoJkud5yoomiJnj9aWr8tUsn9+xorzj+odbt7rmmRzJUx5n3j5OeKTF6i/vsW7ogPGTK/3HDbDhj7X87wmNm2ZX1466tnxenOWI1RfMKetfV79+6LD1pTn1w9apUk+kdaW5pWHrS6VF4yfVT5ozKSTjx00mvrVb669pW0aM2lBfGrVR/9G0KwecvHL8jFkTJ82YOf5Ka/1Y2jRi5LrJc+btKjW/YfLui0ceG3X+BWOmzhg3fur0MRdoULlw5T/LH1xo2txHN2755vPzqu94uu3bC26/fdH7bSd32LTrzW9AZYpAGlV4vnPfExsaT/i3Nst+h68+vO8m+G3un2/JK/+l/ulnVEsgeMVWWlnHDawL/GtEWmm1DXY5YqW11hqNXCDXRQaC91Wpl4lCnaQRK07QQKNqoQI0Rtr93iZyvZRts8Mxe21y2Arb7LLDTkfNdtQme+2yRdkB+2yyXwZUthl2p+ILUTm3wqU=) format('woff2');}
+
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}.blink{animation:blink 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.6s ease-in-out infinite}
+</style>
+<defs>
+
+</defs>
+<rect x=".5" y=".5" width="199" height="43" rx="22" fill="#111113" stroke="#ffffff" stroke-opacity=".18"/>
+<circle class="blink" cx="22" cy="22" r="3.5" fill="#f472b6"/>
+<text x="38" y="26.5" class="mono" font-size="12" fill="#fafafa" text-anchor="start" letter-spacing="1.8">PORTFOLIO</text>
+<g class="arrow"><text x="178" y="27" class="mono" font-size="14" fill="#f472b6" text-anchor="end">↗</text></g>
 </svg>

@@ -1,46 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" role="img" aria-label="The Equinox 2.0 — CIE MLRIT E-Summit 2026 site. Web developer: landing page, slot booking, database manager, RAG chatbot, animations">
-  <title>The Equinox 2.0</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="440" height="170" rx="12"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="Equinox 2.0: Web developer: landing page, slot booking, database manager, RAG chatbot and animations. Stack: React, RAG, Supabase.">
+<title>Equinox 2.0: Web developer: landing page, slot booking, database manager, RAG chatbot and animations. Stack: React, RAG, Supabase.</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="440" height="170" fill="url(#bg)"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#2A2A36"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#FF4D6D" opacity="0.2">
-      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5s" begin="1.2s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-120" y="0" width="120" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-120;-120;440" keyTimes="0;0.5;1" dur="7s" begin="1.2s" repeatCount="indefinite"/>
-    </rect>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <rect x="352" y="18" width="68" height="24" rx="12" fill="none" stroke="#FF4D6D"/>
-    <text x="386" y="34.5" text-anchor="middle" class="mono" font-size="12" fill="#FF4D6D">live ↗</text>
 
-    <text x="24" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#E6B450">CIE MLRIT · E-SUMMIT 2026</text>
-    <text x="24" y="66" class="sans" font-size="24" font-weight="800" fill="#EDEDF2">The Equinox 2.0</text>
-    <text x="24" y="96" class="sans" font-size="14" fill="#C4C4D0">Built most of the site: landing page, slot booking,</text>
-    <text x="24" y="118" class="sans" font-size="14" fill="#8A8A9A">database manager, RAG chatbot, animations.</text>
-    <text x="24" y="150" class="mono" font-size="12" fill="#FF4D6D">role: web developer</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="300,-12;270,182" dur="11s" begin="-7s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-7s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</style>
+<defs>
+
+</defs>
+<defs><clipPath id="c"><rect width="440" height="250" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="440" height="250" fill="#111113"/>
+<g transform="translate(318 150) scale(0.62)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="1.61"><rect x="18" y="14" width="124" height="92"/><path d="M18 26H142M44 26V106"/><path d="M54 38H110M54 46H96"/><rect x="54" y="58" width="38" height="36"/><rect x="98" y="58" width="34" height="16"/><rect class="dash" x="98" y="78" width="34" height="16" stroke-dasharray="2 3"/><path d="M24 34H38M24 42H36M24 50H38"/></g><g transform="translate(318 150) scale(0.62)"><circle r="5.87" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M132 20L110 38L73 76L115 86" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="40" class="mono" font-size="10" fill="#f472b6" text-anchor="start" letter-spacing="1.2">(05) // CIE MLRIT · E-SUMMIT 2026</text>
+<text x="24" y="92" class="serif" font-size="40" fill="#fafafa" text-anchor="start">Equinox 2.0</text>
+<text x="26" y="122" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">Web developer: landing page, slot</text><text x="26" y="141" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">booking, database manager, RAG chatbot</text><text x="26" y="160" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">and animations.</text>
+<text x="26" y="224" class="mono" font-size="11" fill="#8e8e93" text-anchor="start">React  ·  RAG  ·  Supabase</text>
+<rect x="341.6" y="22" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="355.6" cy="35" r="3" fill="#f472b6"/><text x="365.6" y="39.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">LIVE ↗</text>
+<rect class="edge" x=".5" y=".5" width="439" height="249" rx="13.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

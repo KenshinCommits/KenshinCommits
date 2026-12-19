@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Render activity.svg and languages.svg for the profile README.
+"""Render ledger.svg (commit heatmap) and languages.svg for the profile README.
 
-Runs inside GitHub Actions. Standard library only. Data comes from the GitHub
-GraphQL API, so no third-party stats service is involved at render time.
+Runs in GitHub Actions. Data comes from the GitHub GraphQL API.
+
+The heatmap counts commits authored by the user on each repo's default branch,
+read straight from repo history, so it works even when the profile's
+contribution calendar shows nothing.
 
 Env:
   GH_USER         GitHub login (default: KenshinCommits)
   OUT_DIR         output folder (default: dist)
-  METRICS_TOKEN   optional PAT (repo scope): languages then include private repos
+  METRICS_TOKEN   optional PAT: private repos are then counted too
   GITHUB_TOKEN    fallback token: public repos only
-  EXCLUDE_REPOS   comma list of repo names to skip in the language count
+  EXCLUDE_REPOS   comma list of repo names to skip
   HIDE_LANGS      comma list of languages to skip (e.g. "HTML,CSS,Shell")
 """
 import datetime as dt
@@ -17,7 +20,8 @@ import json
 import os
 import sys
 import urllib.request
-from xml.sax.saxutils import escape
+
+from svgkit import CHALK, INK, MUTE, PAPER, SAKURA, svg, t
 
 USER = os.environ.get("GH_USER", "KenshinCommits")
 OUT = os.environ.get("OUT_DIR", "dist")
@@ -25,10 +29,11 @@ PAT = os.environ.get("METRICS_TOKEN", "").strip()
 TOKEN = PAT or os.environ.get("GITHUB_TOKEN", "").strip()
 EXCLUDE = {s.strip().lower() for s in os.environ.get("EXCLUDE_REPOS", "").split(",") if s.strip()}
 HIDE = {s.strip().lower() for s in os.environ.get("HIDE_LANGS", "").split(",") if s.strip()}
+SCOPE = "all repos" if PAT else "public repos"
 
-SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
-PALETTE = ["#FF4D6D", "#FFB3C6", "#E6B450", "#C9184A", "#8A8A9A", "#5C5C6E"]
+W = 900
+LEVELS = ["#18181b", "#4a1d36", "#86285c", "#d9468f", "#f9a8d4"]
+PALETTE = [SAKURA, "#fbcfe8", "#e6e6ea", "#a3a3ab", "#6b6b73", "#3f3f46"]
 
 
 def gql(query, variables):
@@ -38,62 +43,128 @@ def gql(query, variables):
         headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json",
                  "User-Agent": "profile-stats"},
     )
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=60) as r:
         body = json.load(r)
     if body.get("errors"):
         sys.exit(f"GraphQL error: {body['errors']}")
     return body["data"]
 
 
-def fetch_calendar():
-    q = """query($login:String!){ user(login:$login){ contributionsCollection{
-      contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } } } }"""
-    cal = gql(q, {"login": USER})["user"]["contributionsCollection"]["contributionCalendar"]
-    days = [d for w in cal["weeks"] for d in w["contributionDays"]]
-    return cal["totalContributions"], days
-
-
-def fetch_languages():
+def fetch_repos():
     privacy = "" if PAT else ", privacy: PUBLIC"
-    q = """query($login:String!, $after:String){ user(login:$login){
-      repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false%s){
+    q = """query($login:String!, $after:String){ user(login:$login){ id
+      repositories(first: 50, after: $after, ownerAffiliations: OWNER, isFork: false%s){
         pageInfo{ hasNextPage endCursor }
         nodes{ name languages(first: 20, orderBy:{field: SIZE, direction: DESC}){ edges{ size node{ name } } } } } } }""" % privacy
-    totals, after = {}, None
+    repos, after, uid = [], None, None
     while True:
-        repos = gql(q, {"login": USER, "after": after})["user"]["repositories"]
-        for repo in repos["nodes"]:
-            if repo["name"].lower() in EXCLUDE:
-                continue
-            for e in repo["languages"]["edges"]:
-                name = e["node"]["name"]
-                if name.lower() not in HIDE:
-                    totals[name] = totals.get(name, 0) + e["size"]
-        if not repos["pageInfo"]["hasNextPage"]:
-            return totals
-        after = repos["pageInfo"]["endCursor"]
+        u = gql(q, {"login": USER, "after": after})["user"]
+        uid = u["id"]
+        repos += [r for r in u["repositories"]["nodes"] if r["name"].lower() not in EXCLUDE]
+        if not u["repositories"]["pageInfo"]["hasNextPage"]:
+            return uid, repos
+        after = u["repositories"]["pageInfo"]["endCursor"]
 
 
-def frame(w, h, label, inner):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(label)}">
-  <title>{escape(label)}</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16161F"/><stop offset="1" stop-color="#0E0E15"/></linearGradient>
-    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4D6D" stop-opacity="0.35"/><stop offset="1" stop-color="#FF4D6D" stop-opacity="0"/></linearGradient>
-    <clipPath id="frame"><rect width="{w}" height="{h}" rx="14"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="{w}" height="{h}" fill="url(#bg)"/>
-{inner}
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="13.5" fill="none" stroke="#2A2A36"/>
-  </g>
-</svg>
-"""
+def fetch_commit_days(uid, repos, since):
+    q = """query($owner:String!, $name:String!, $uid:ID!, $since:GitTimestamp!, $after:String){
+      repository(owner:$owner, name:$name){ defaultBranchRef{ target{ ... on Commit{
+        history(first: 100, after: $after, since: $since, author:{id: $uid}){
+          pageInfo{ hasNextPage endCursor } nodes{ authoredDate } } } } } } }"""
+    days = {}
+    for repo in repos:
+        after = None
+        while True:
+            data = gql(q, {"owner": USER, "name": repo["name"], "uid": uid, "since": since, "after": after})
+            ref = (data["repository"] or {}).get("defaultBranchRef")
+            if not ref:
+                break
+            hist = ref["target"]["history"]
+            for n in hist["nodes"]:
+                d = n["authoredDate"][:10]
+                days[d] = days.get(d, 0) + 1
+            if not hist["pageInfo"]["hasNextPage"]:
+                break
+            after = hist["pageInfo"]["endCursor"]
+    return days
 
 
-def label(x, y, text, size=11, fill="#8A8A9A", anchor="start", font=MONO, extra=""):
-    return (f'    <text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{fill}" '
-            f'text-anchor="{anchor}"{extra}>{escape(str(text))}</text>')
+def render_ledger(days, today, stamp):
+    weeks = 53
+    start = today - dt.timedelta(days=today.weekday() + 1 + 7 * (weeks - 1))  # a Sunday
+    grid = [start + dt.timedelta(days=i) for i in range((today - start).days + 1)]
+    counts = [days.get(d.isoformat(), 0) for d in grid]
+    total = sum(counts)
+    active = sum(1 for c in counts if c)
+    peak = max(counts) or 1
+    best = longest = 0
+    for c in counts:
+        best = best + 1 if c else 0
+        longest = max(longest, best)
+    streak = 0
+    for c in reversed(counts):
+        if not c:
+            break
+        streak += 1
+    busiest = max(range(len(counts)), key=lambda i: counts[i]) if total else None
+
+    def level(c):
+        if not c:
+            return 0
+        return min(4, 1 + int(3 * c / peak))
+
+    cell, gap = 12, 3
+    x0, y0 = 54, 92
+    css = ["@keyframes bloom{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}",
+           ".hot{transform-box:fill-box;transform-origin:center;animation:bloom 2.4s ease-in-out infinite}",
+           "@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(%dpx)}}" % (weeks * (cell + gap)),
+           ".sweep{animation:sweep 9s linear infinite}"]
+    rects, months, last_m = [], [], None
+    for i, (d, c) in enumerate(zip(grid, counts)):
+        wk, dow = i // 7, (d.weekday() + 1) % 7
+        x, y = x0 + wk * (cell + gap), y0 + dow * (cell + gap)
+        lv = level(c)
+        cls = ' class="hot"' if i == busiest else ""
+        rects.append(f'<rect{cls} x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{LEVELS[lv]}">'
+                     f'<title>{d.isoformat()}: {c} commit{"s" if c != 1 else ""}</title></rect>')
+        if dow == 0 and d.month != last_m and d.day <= 7:
+            months.append(t(x, y0 - 10, d.strftime("%b").upper(), size=9))
+            last_m = d.month
+    for dow, name in ((1, "MON"), (3, "WED"), (5, "FRI")):
+        months.append(t(x0 - 10, y0 + dow * (cell + gap) + 10, name, size=9, anchor="end"))
+    gh = 7 * (cell + gap)
+    legend_x = W - 36 - 5 * 15 - 70
+    legend = [t(legend_x, 230, "LESS", size=9)]
+    for i, col in enumerate(LEVELS):
+        legend.append(f'<rect x="{legend_x + 34 + i * 15}" y="221" width="11" height="11" rx="2.5" fill="{col}"/>')
+    legend.append(t(legend_x + 34 + 5 * 15 + 4, 230, "MORE", size=9))
+
+    stats = [("COMMITS · 12 MO", total), ("ACTIVE DAYS", active), ("LONGEST STREAK", f"{longest}d"), ("CURRENT STREAK", f"{streak}d")]
+    stat_els = []
+    for i, (k, v) in enumerate(stats):
+        sx = 36 + i * 212
+        stat_els.append(t(sx, 284, k, size=10, extra=' letter-spacing="1.3"'))
+        stat_els.append(t(sx, 330, v, cls="display", size=40, fill=CHALK if i else SAKURA))
+    note = f"{SCOPE.upper()} · DEFAULT BRANCHES · UPDATED {stamp}"
+    h = 368
+    body = f"""<defs><clipPath id="c"><rect width="{W}" height="{h}" rx="16"/></clipPath>
+<clipPath id="gridclip"><rect x="{x0}" y="{y0 - 4}" width="{weeks * (cell + gap)}" height="{gh + 2}"/></clipPath>
+<linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="{SAKURA}" stop-opacity="0"/><stop offset="1" stop-color="{SAKURA}" stop-opacity=".35"/></linearGradient></defs>
+<g clip-path="url(#c)">
+<rect width="{W}" height="{h}" fill="{PAPER}"/>
+{t(36, 40, "COMMIT LEDGER // LAST 12 MONTHS", size=11, fill=SAKURA, extra=' letter-spacing="1.5"')}
+{t(W - 36, 40, note, size=9, anchor="end", extra=' letter-spacing="1.1"')}
+{''.join(months)}
+{''.join(rects)}
+<g clip-path="url(#gridclip)"><g class="sweep"><rect x="{x0 - 40}" y="{y0 - 4}" width="40" height="{gh + 2}" fill="url(#beam)"/></g></g>
+{''.join(legend)}
+<line x1="36" x2="{W - 36}" y1="252" y2="252" stroke="#ffffff" stroke-opacity=".1"/>
+{''.join(stat_els)}
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+</g>"""
+    label = (f"Commit ledger: {total} commits on {active} days in the last 12 months ({SCOPE}), "
+             f"longest streak {longest} days, current streak {streak} days")
+    return svg(W, h, label, body, "\n".join(css))
 
 
 def render_languages(totals, stamp):
@@ -102,80 +173,57 @@ def render_languages(totals, stamp):
     top, rest = ranked[:5], sum(v for _, v in ranked[5:])
     if rest:
         top.append(("Other", rest))
-    scope = "all repos" if PAT else "public repos"
-    x0, bw = 36, 828
-    parts = [label(36, 40, f"LANGUAGES · BY CODE SIZE · {scope.upper()}", fill="#E6B450", extra=' letter-spacing="1.5"'),
-             '    <clipPath id="grow"><rect x="36" y="58" height="14" width="828">'
-             '<animate attributeName="width" values="0;828" dur="1.4s" calcMode="spline" keySplines="0.2 0.8 0.2 1" keyTimes="0;1"/></rect></clipPath>',
-             f'    <rect x="{x0}" y="58" width="{bw}" height="14" rx="7" fill="#0B0B10"/>',
-             '    <g clip-path="url(#grow)">']
-    x = x0
+    x0, bw, h = 36, W - 72, 200
+    css = ("@keyframes grow{0%{transform:scaleX(1)}3%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}"
+           ".grow{transform-box:fill-box;transform-origin:left;animation:grow 12s cubic-bezier(.2,.8,.2,1) infinite}")
+    segs, x = [], x0
     for i, (name, size) in enumerate(top):
         w = bw * size / total
-        parts.append(f'      <rect x="{x:.2f}" y="58" width="{max(w, 0.5):.2f}" height="14" fill="{PALETTE[i % len(PALETTE)]}"/>')
+        segs.append(f'<rect x="{x:.2f}" y="66" width="{max(w - 2, 1):.2f}" height="10" rx="2" fill="{PALETTE[i]}"/>')
         x += w
-    parts.append("    </g>")
-    parts.append(f'    <rect x="{x0}" y="58" width="{bw}" height="14" rx="7" fill="none" stroke="#0E0E15" stroke-width="3"/>')
+    legend = []
     for i, (name, size) in enumerate(top):
         col, row = i % 3, i // 3
-        lx, ly = 36 + col * 280, 110 + row * 30
-        parts.append(f'    <circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{PALETTE[i % len(PALETTE)]}"/>')
-        parts.append(label(lx + 18, ly, name, size=14, fill="#EDEDF2", font=SANS))
-        parts.append(label(lx + 240, ly, f"{100 * size / total:.1f}%", size=13, anchor="end"))
-    parts.append(label(864, 166, f"updated {stamp}", size=10, anchor="end", fill="#5C5C6E"))
+        lx, ly = 36 + col * 284, 122 + row * 38
+        legend.append(t(lx, ly, f"{i + 1:02d}", size=10, fill=SAKURA))
+        legend.append(t(lx + 28, ly + 1, name, cls="serif", size=24, fill=CHALK))
+        legend.append(t(lx + 250, ly, f"{100 * size / total:.1f}%", size=11, anchor="end"))
+        legend.append(f'<rect x="{lx + 28}" y="{ly + 10}" width="222" height="1" fill="{PALETTE[i]}" fill-opacity=".5"/>')
+    body = f"""<defs><clipPath id="c"><rect width="{W}" height="{h}" rx="16"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="{W}" height="{h}" fill="{PAPER}"/>
+{t(36, 40, "LANGUAGES // BY CODE SIZE", size=11, fill=SAKURA, extra=' letter-spacing="1.5"')}
+{t(W - 36, 40, f"{SCOPE.upper()} · UPDATED {stamp}", size=9, anchor="end", extra=' letter-spacing="1.1"')}
+<rect x="{x0}" y="66" width="{bw}" height="10" rx="2" fill="{INK}"/>
+<g class="grow">{''.join(segs)}</g>
+{''.join(legend)}
+<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity=".1"/>
+</g>"""
     desc = ", ".join(f"{n} {100 * s / total:.1f}%" for n, s in top)
-    return frame(900, 180, f"Top languages ({scope}): {desc}", "\n".join(parts))
-
-
-def render_activity(year_total, days, stamp):
-    days = days[-30:]
-    counts = [d["contributionCount"] for d in days]
-    peak = max(counts) or 1
-    left, right, top, bottom = 64, 864, 74, 214
-    step = (right - left) / (len(days) - 1)
-    pts = [(left + i * step, bottom - c / peak * (bottom - top)) for i, c in enumerate(counts)]
-    line = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-    area = f"{line} L{right},{bottom} L{left},{bottom} Z"
-    month = sum(counts)
-    parts = [label(36, 40, "CONTRIBUTIONS · LAST 30 DAYS", fill="#E6B450", extra=' letter-spacing="1.5"'),
-             label(864, 40, f"{month} this month · {year_total} in the last year", size=12, anchor="end", fill="#EDEDF2")]
-    for frac in (0, 0.5, 1):
-        y = bottom - frac * (bottom - top)
-        parts.append(f'    <line x1="{left}" x2="{right}" y1="{y:.1f}" y2="{y:.1f}" stroke="#2A2A36" stroke-dasharray="3 5"/>')
-        parts.append(label(left - 12, y + 4, round(peak * frac), size=10, anchor="end"))
-    parts.append(f'    <path d="{area}" fill="url(#area)" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.5;1" dur="2.4s"/></path>')
-    parts.append(f'    <path d="{line}" fill="none" stroke="#FF4D6D" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" '
-                 f'pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0" dur="2s"/></path>')
-    for (x, y), c in zip(pts, counts):
-        if c:
-            parts.append(f'    <circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="#0B0B10" stroke="#FFB3C6" stroke-width="1.5"/>')
-    pi = counts.index(max(counts))
-    if counts[pi]:
-        px, py = pts[pi]
-        parts.append(f'    <circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="none" stroke="#FF4D6D">'
-                     '<animate attributeName="r" values="5;12" dur="2s" repeatCount="indefinite"/>'
-                     '<animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>')
-    for i in (0, len(days) // 2, len(days) - 1):
-        d = dt.date.fromisoformat(days[i]["date"])
-        parts.append(label(pts[i][0], 236, d.strftime("%b %d"), size=10, anchor="middle"))
-    parts.append(label(864, 252, f"updated {stamp}", size=10, anchor="end", fill="#5C5C6E"))
-    return frame(900, 264, f"{month} contributions in the last 30 days, {year_total} in the last year", "\n".join(parts))
+    return svg(W, h, f"Top languages ({SCOPE}): {desc}", body, css)
 
 
 def main():
     if not TOKEN:
         sys.exit("No token: set GITHUB_TOKEN or METRICS_TOKEN")
     os.makedirs(OUT, exist_ok=True)
-    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
-    year_total, days = fetch_calendar()
-    totals = fetch_languages()
+    now = dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y-%m-%d")
+    uid, repos = fetch_repos()
+    totals = {}
+    for repo in repos:
+        for e in repo["languages"]["edges"]:
+            if e["node"]["name"].lower() not in HIDE:
+                totals[e["node"]["name"]] = totals.get(e["node"]["name"], 0) + e["size"]
     if not totals:
         sys.exit("No language data returned; keeping previous output")
-    with open(os.path.join(OUT, "activity.svg"), "w", encoding="utf-8") as f:
-        f.write(render_activity(year_total, days, stamp))
+    since = (now - dt.timedelta(days=380)).strftime("%Y-%m-%dT00:00:00Z")
+    days = fetch_commit_days(uid, repos, since)
+    with open(os.path.join(OUT, "ledger.svg"), "w", encoding="utf-8") as f:
+        f.write(render_ledger(days, now.date(), stamp))
     with open(os.path.join(OUT, "languages.svg"), "w", encoding="utf-8") as f:
         f.write(render_languages(totals, stamp))
-    print(f"wrote activity.svg ({year_total} contributions/yr) and languages.svg ({len(totals)} languages)")
+    print(f"wrote ledger.svg ({sum(days.values())} commits, {len(repos)} repos) and languages.svg ({len(totals)} languages)")
 
 
 if __name__ == "__main__":

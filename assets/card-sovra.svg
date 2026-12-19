@@ -1,78 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="SOVRA — on-premise, air-gapped agentic AI workbench for confidential industrial workflows (Smart India Hackathon, SIH26117)">
-  <title>SOVRA</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-    .jp   { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Songti SC', serif; }
-    .chip rect { fill: #0B0B10; stroke: #2A2A36; }
-    .chip text { fill: #EDEDF2; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
-    <clipPath id="frame"><rect width="900" height="250" rx="14"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="SOVRA: On-premise, air-gapped agentic AI workbench for confidential industrial workflows. Local RAG on Qdrant and a model router on Ollama. No data leaves the machine. Stack: Python, FastAPI, Ollama, Qdrant, React, TypeScript, Tailwind.">
+<title>SOVRA: On-premise, air-gapped agentic AI workbench for confidential industrial workflows. Local RAG on Qdrant and a model router on Ollama. No data leaves the machine. Stack: Python, FastAPI, Ollama, Qdrant, React, TypeScript, Tailwind.</title>
+<style>
+@font-face{font-family:'Anton';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="900" height="250" fill="url(#bg)"/>
-    <text x="840" y="215" text-anchor="end" class="jp" font-size="170" fill="#FF4D6D" opacity="0.07">主権</text>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <!-- glow border pulse -->
-    <rect x="2" y="2" width="896" height="246" rx="13" fill="none" stroke="#FF4D6D" stroke-width="6" filter="url(#blur)" opacity="0.25">
-      <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="0.75" y="0.75" width="898.5" height="248.5" rx="13.5" fill="none" stroke="#FF4D6D" stroke-width="1.5" opacity="0.6">
-      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-200" y="0" width="200" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-200;-200;900" keyTimes="0;0.4;1" dur="6s" repeatCount="indefinite"/>
-    </rect>
 
-    <!-- link pill -->
-    <rect x="776" y="26" width="96" height="28" rx="14" fill="none" stroke="#FF4D6D"/>
-    <text x="824" y="45" text-anchor="middle" class="mono" font-size="13" fill="#FF4D6D">repo ↗</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <!-- copy -->
-    <text x="36" y="48" class="mono" font-size="12" letter-spacing="1.5" fill="#E6B450">SMART INDIA HACKATHON · SIH26117 · IN PROGRESS</text>
-    <text x="36" y="92" class="sans" font-size="36" font-weight="800" fill="#EDEDF2">SOVRA<tspan dx="14" class="mono" font-size="13" font-weight="400" fill="#8A8A9A">Sovereign Operations &amp; Reasoning Agent</tspan></text>
-    <text x="36" y="128" class="sans" font-size="16" fill="#C4C4D0">On-premise, air-gapped agentic AI workbench for confidential industrial workflows.</text>
-    <text x="36" y="152" class="sans" font-size="16" fill="#8A8A9A">Local RAG on Qdrant + a model router on Ollama. No data leaves the machine.</text>
+</style>
+<defs>
 
-    <!-- stack chips -->
-    <g class="mono" font-size="12" text-anchor="middle">
-      <g class="chip"><rect x="36" y="184" width="63" height="26" rx="13"/><text x="67.5" y="201">Python</text></g>
-      <g class="chip"><rect x="107" y="184" width="71" height="26" rx="13"/><text x="142.5" y="201">FastAPI</text></g>
-      <g class="chip"><rect x="186" y="184" width="63" height="26" rx="13"/><text x="217.5" y="201">Ollama</text></g>
-      <g class="chip"><rect x="257" y="184" width="63" height="26" rx="13"/><text x="288.5" y="201">Qdrant</text></g>
-      <g class="chip"><rect x="328" y="184" width="56" height="26" rx="13"/><text x="356" y="201">React</text></g>
-      <g class="chip"><rect x="392" y="184" width="92" height="26" rx="13"/><text x="438" y="201">TypeScript</text></g>
-      <g class="chip"><rect x="492" y="184" width="78" height="26" rx="13"/><text x="531" y="201">Tailwind</text></g>
-    </g>
-
-    <!-- petals -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="640,-15;700,265" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.85;1" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <g transform="scale(0.8)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="760,-15;720,265" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.85;1" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="360;0" dur="7s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="860,-15;880,265" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <g transform="scale(0.7)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</defs>
+<defs><clipPath id="c"><rect width="900" height="300" rx="16"/></clipPath>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<g clip-path="url(#c)">
+<rect width="900" height="300" fill="#111113"/>
+<rect x="14" y="14" width="310" height="272" fill="#09090b" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="14" y="14" width="310" height="272" fill="url(#grid)"/>
+<g transform="translate(54 64) scale(1.45)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="0.69"><rect x="62" y="14" width="36" height="20"/><rect x="16" y="56" width="36" height="20"/><rect x="62" y="56" width="36" height="20"/><rect x="108" y="56" width="36" height="20"/><rect class="dash" x="52" y="94" width="56" height="14" stroke-dasharray="2 3"/><path d="M80 34V56M80 34L34 56M80 34L126 56M34 76L66 94M80 76V94M126 76L94 94"/></g><g transform="translate(54 64) scale(1.45)"><circle r="2.51" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M80 34L34 56L34 76L66 94" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="34" class="mono" font-size="9" fill="#8e8e93" text-anchor="start" letter-spacing="1.2">PREVIEW // AGENTIC AI</text>
+<text x="314" y="276" class="display" font-size="64" fill="#ffffff" text-anchor="end" fill-opacity=".08">02</text>
+<text x="870" y="250" class="jp" font-size="120" fill="#f472b6" text-anchor="end" opacity=".06" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif">主権</text>
+<text x="352" y="50" class="mono" font-size="11" fill="#f472b6" text-anchor="start" letter-spacing="1.3">(02) // SMART INDIA HACKATHON · SIH26117</text>
+<text x="350" y="116" class="serif" font-size="58" fill="#fafafa" text-anchor="start">SOVRA</text>
+<text x="352" y="168" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">On-premise, air-gapped agentic AI workbench for confidential</text><text x="352" y="189" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">industrial workflows. Local RAG on Qdrant and a model router on</text><text x="352" y="210" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">Ollama. No data leaves the machine.</text>
+<rect x="352" y="245" width="61" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="382.7" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Python</text><rect x="421.4" y="245" width="68" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="455.54999999999995" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">FastAPI</text><rect x="497.7" y="245" width="61" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="528.4" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Ollama</text><rect x="567.1" y="245" width="61" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="597.8000000000001" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Qdrant</text><rect x="636.5" y="245" width="54" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="663.75" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">React</text><rect x="699.0" y="245" width="89" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="743.5" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">TypeScript</text><rect x="796.0" y="245" width="75" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="833.6" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Tailwind</text>
+<rect x="795.6" y="30" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="809.6" cy="43" r="3" fill="#f472b6"/><text x="819.6" y="47.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">REPO ↗</text>
+<rect class="edge" x=".5" y=".5" width="899" height="299" rx="15.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

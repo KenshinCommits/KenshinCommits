@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 44" width="200" height="44" role="img" aria-label="Email">
+<title>Email</title>
+<style>
+@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAAMUABAAAAAABXgAAAK8AAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AXBEICoMkgjsBNgIkAxILEgAEIAVyByAMBxvhAyAuB2xjNGk/ZF1iKSVJsX05ivaCvRA5hyRLPsbD/+s93z43eUo+JNTymO2saamitYr2gweeY/YXURRC82kU8YDHA4sCyUuRyOcHdnp7emuBx82DOPHWVrv9fj3B6YYnOdnd4JKU34ZpG3TaZKcInrr5swHeBVKcQPiUlUiC8Zo4NkjgbeKFODjmg1wt81CKdBnRCzx4U/ci/yAUnQuYBvqNAyr7nvWBEkv0XBDNdkakV1yqbhbbAgSaAJIQKkKg0EU3MWfekjXqcnj4AYFCPwMkSrxmR3aeOaYDEarO06Z4VIR0M2hgcVoT24wKOIkGEAR6mGVRF59otZ/Bz/9Kdi8gCEj9gkKPde9Ul9BGhj7S+f0HzgQOznYeieZCVSeDJKTI41FiG/EZsraSPmjBqG8BAiRkF4iRtsstQDN1SVUPM8210NK2+98QtGSN26/lwd1PAfOHeEgOoQ5aoMBR3ALkIJOE9kbkWVZvNGlS7Vor2TTf1bSy53CTcnu5tVhXrNlcrnt9p1t5amnCQSouo6wU0VSRl8pKmTe1jLXPDY1TNqPMi+zCJ2jNLja9tKUKrl+1/5mqRk/OyXN2KuLCsm5Ql/O7N+82Up08/aFiQ4x6vtYHVw1fLiak6Tudh3eR1HygU8vZ4t8G1ACcqxycPqVtdtX/w+mfTdf1VZb8nFv8/9uyzniwiP/OfbehMSSyjTPFofH2ke3njsxr7KudqpwcKWJO7y1r94/fzLns2Lh9JR1/3dG67Dz46Y/gPkAaF/7tPGc2n/InYPYPfP9yCODv3n+fSZIGB4WqBIJfJaUNBDDU5XW2IG2wySh7HHTaEhQCdV1lIKCqYpZM5A1JM0pB0ESzaD6CzalO39tCoZ9V9trvrCN2OmW9vQ7a74AzFjpjpyMO2m2V447a6ZgMeDiMWsr5TuCfDTs=) format('woff2');}
+
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}.blink{animation:blink 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.6s ease-in-out infinite}
+</style>
+<defs>
+
+</defs>
+<rect x=".5" y=".5" width="199" height="43" rx="22" fill="#111113" stroke="#ffffff" stroke-opacity=".18"/>
+<circle class="blink" cx="22" cy="22" r="3.5" fill="#f472b6"/>
+<text x="38" y="26.5" class="mono" font-size="12" fill="#fafafa" text-anchor="start" letter-spacing="1.8">EMAIL</text>
+<g class="arrow"><text x="178" y="27" class="mono" font-size="14" fill="#f472b6" text-anchor="end">↗</text></g>
+</svg>

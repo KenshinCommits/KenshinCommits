@@ -1,46 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" role="img" aria-label="UniMarket — campus peer-to-peer marketplace for MLRIT students with roll-number role auth, Lyzr.ai chatbot, Resend emails">
-  <title>UniMarket</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="440" height="170" rx="12"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="UniMarket: Peer-to-peer marketplace for MLRIT students: roll-number role auth, an AI chatbot, email flows. Stack: Lyzr.ai, Resend, Auth.">
+<title>UniMarket: Peer-to-peer marketplace for MLRIT students: roll-number role auth, an AI chatbot, email flows. Stack: Lyzr.ai, Resend, Auth.</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="440" height="170" fill="url(#bg)"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#2A2A36"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#FF4D6D" opacity="0.2">
-      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5s" begin="2.4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-120" y="0" width="120" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-120;-120;440" keyTimes="0;0.5;1" dur="7s" begin="2.4s" repeatCount="indefinite"/>
-    </rect>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <rect x="352" y="18" width="68" height="24" rx="12" fill="none" stroke="#FF4D6D"/>
-    <text x="386" y="34.5" text-anchor="middle" class="mono" font-size="12" fill="#FF4D6D">live ↗</text>
 
-    <text x="24" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#E6B450">CAMPUS P2P MARKETPLACE</text>
-    <text x="24" y="66" class="sans" font-size="24" font-weight="800" fill="#EDEDF2">UniMarket</text>
-    <text x="24" y="96" class="sans" font-size="14" fill="#C4C4D0">Peer-to-peer marketplace for MLRIT students with</text>
-    <text x="24" y="118" class="sans" font-size="14" fill="#8A8A9A">roll-number role auth, an AI chatbot, email flows.</text>
-    <text x="24" y="150" class="mono" font-size="12" fill="#FF4D6D">Lyzr.ai · Resend</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="400,-12;360,182" dur="11s" begin="-5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-5s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</style>
+<defs>
+
+</defs>
+<defs><clipPath id="c"><rect width="440" height="250" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="440" height="250" fill="#111113"/>
+<g transform="translate(318 150) scale(0.62)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="1.61"><rect x="62" y="14" width="36" height="20"/><rect x="16" y="56" width="36" height="20"/><rect x="62" y="56" width="36" height="20"/><rect x="108" y="56" width="36" height="20"/><rect class="dash" x="52" y="94" width="56" height="14" stroke-dasharray="2 3"/><path d="M80 34V56M80 34L34 56M80 34L126 56M34 76L66 94M80 76V94M126 76L94 94"/></g><g transform="translate(318 150) scale(0.62)"><circle r="5.87" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M80 34L34 56L34 76L66 94" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="40" class="mono" font-size="10" fill="#f472b6" text-anchor="start" letter-spacing="1.2">(06) // CAMPUS P2P MARKETPLACE</text>
+<text x="24" y="92" class="serif" font-size="40" fill="#fafafa" text-anchor="start">UniMarket</text>
+<text x="26" y="122" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">Peer-to-peer marketplace for MLRIT</text><text x="26" y="141" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">students: roll-number role auth, an AI</text><text x="26" y="160" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">chatbot, email flows.</text>
+<text x="26" y="224" class="mono" font-size="11" fill="#8e8e93" text-anchor="start">Lyzr.ai  ·  Resend  ·  Auth</text>
+<rect x="341.6" y="22" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="355.6" cy="35" r="3" fill="#f472b6"/><text x="365.6" y="39.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">LIVE ↗</text>
+<rect class="edge" x=".5" y=".5" width="439" height="249" rx="13.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

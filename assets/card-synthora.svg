@@ -1,77 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="Synthora — clinical synthetic data lab, built in 24 hours at Convergence 2K26, VNR VJIET">
-  <title>Synthora</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-    .jp   { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Songti SC', serif; }
-    .chip rect { fill: #0B0B10; stroke: #2A2A36; }
-    .chip text { fill: #EDEDF2; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
-    <clipPath id="frame"><rect width="900" height="250" rx="14"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="Synthora: Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon. A Python data stack (Pandas, Scikit-learn) behind FastAPI, with a React + TypeScript UI. Stack: Python, Pandas, Scikit-learn, FastAPI, React, TypeScript.">
+<title>Synthora: Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon. A Python data stack (Pandas, Scikit-learn) behind FastAPI, with a React + TypeScript UI. Stack: Python, Pandas, Scikit-learn, FastAPI, React, TypeScript.</title>
+<style>
+@font-face{font-family:'Anton';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,d09GMgABAAAAAA0QABEAAAAAGiQAAAy2AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgXQcKgZgAGwINAmcDBEICo4sjC4BNgIkAygLFgAEIAUGByAMgScb6hezERVsHACi7c0Q/+UBD4Z4oycIkEvYbfxJayNCFSqRFs0fsY4RwKan5Z3h2nOctC9LO/3bnf+a5qhMT82D0yMkmfXh2ZbvAyIC1mWn3qJLt9ZF6aIitGq/z+7ZnUcfEI4IXYB8yhM7ExV9KDp1Cmjvs8L/o663YFEBKXCVFyA5RA5pKLS7k78kLUoZZ4r6F7W76shhU31/MaVVS5YzPN8wUdpRWkn+B+2wjPQ/QDpsFeca7XbyROj//5pp332ZbNKkCJJYSEC7QteYn5+ZJAMLPLucZAkyKQGpOlQ9K0sIRpMwrdS1knQMtR60zl0TCFtqm0POSHKRWC8HAwEgAn0pCFhv4YHo5wCPtihUTl5JDRSdW/TuCgUsALxwRDu16dk1gRFkNuWoe9D8RFxnwEJIXYsO+1re+w3dfwaJ9Fu+L7LafAv1H331mdxveR+e3SLAIlrQFTAN+wzjZEeFoyEEhcA0Gbhw3E7dFeBxWGS4OkOWk8mQAJSB0gAonj0S0hR+hQImJ5B/X/mkOAgPA+j7/08DIJ/EkfUi/6mLaR4Gm5jta4MGOzF4LLSiKpcX1FWjBdqjG3qiNwYYGF6d0vVXwK23yBxm000zKYJBLzFylCb1pJ6S/wmW6I7blh80k2LAP0egNw4g8JAWWXr7HSPKW5y7vxKzi/Rfylbj3TPi9YeXOGq1sQ/Oe/ACaPMJQtklBgjqZRsQmDcfMNDwyUwd2RNnpKhSYpOpWWydTiL8bVeEDeGsDtjr3Uk6OlgijZ9THuGcotN7906JOSxOKZkMn8nAdfqYp6x06CTrMEGGqYs0ymo0j+o0iKc1Nv819WWYi80C5yB5jOedv5Pe6cZH5fLaq2/ubBYXGhdfshpE60C/aSuEhCeNSWJ6StBW45/KKNCL06ijjWCB52neLjmrL4M4YW7AbQJnR927Iq5xNbl6Vr/H04boGt81tcx5qBlGzk5QfoNkaTEHFFoI63UQLtcJ1yKeRed9hiXgRFx0ivrmtqLw0mPLeSBnbFhWFG18/PVQY/3/n0Sb7HZsfp/K2tWdnCz7LDbvEgwXGs2aswVc4PPahI5Mk/dYvkUTsFiR1ha2YcFtAj5k8BxRbr7b1FJCYmyWTJVT5t2FAkz+SMpexKu+dii0eC1ZYUHXZhgg1osWY6tqiHc2FnPSQn2RzZjZGBdZcy3rEpGQRTsRWGpPUenTa/sUGUq0tE7emc9XfSCGJh0HvK7zQBywSMT4RkYA11vMxFfgFvFoIIEdjMtF9d2mVmOrkmDR+Fyh0JBdNIm3v6Vmv+f5PJEf23VSqvJ9evvrOcv55UoNmkbDxOz3SBJcHtZIIjIg4rHFesRnhTMmjK+VMoLJWI/jH9UcjTfeMkOLliMhCRzBW2ImxhXxEggsIV/LksUrNqRDNocEWxNFrq8tgz0NHdJviaRFLYhaJGKwRJVv+bm9Sb3n0J4YYxAofdOwtnRf8DcWz+VAFg3T1wI5yKQ8CxXYUJEtlVipzA5V2KUqe1Rjv2wEloLT4pS3vyVTBz82mF0Do3hPVvkdfczTVf5arY49KMPVSli/nCUs5iIaUDShaEHRhqIDRReKHhR9KAZQDKHxcaivWZpIKuSLZlaYs6zGWBgv28xJCCKxjk4TmIK0UkJjVh/aa/uyExkuADStnmIt2nNQdGdiqmkq04t0MztqzURo2cnis9A940vnsAfWcqB27zDMkagYZj5jmGP+zB62WZl2t1XmoV4rF2zA+RUFFtAd6wOL1FHITcYXXUKTZHdBnVbAIuKvxz9HtrKq9MH5DC1OiyLTh68GlgFmyFnEOtYpL97CKYsQr30cx03qx8VrLCs56o7NwrHIUCSev6zMunmTPlk9qA5cIR9cyDGaCKixxWTbssw9EXFAvuCpb0ynsCyDoazDYw7L6lCW0xLZCqsp4crZlvWhMwIuESegoq0W9YaBbkG9wCNGvaKCo9hczXA7dAO0F9NF1FXnwGo4hpOEZtv6h1HPWg4BSWRZpF697pT1oD9qsIVzlPvUqTfvwudyodkoxHHHaq8/vqh5XGrBawkzrOrTN54yAaGbeO6xXrYtlOX6TZi6QIrj4jmmtdvJSX3u2qRMXROMuZV6x63Xvs2+zEyHvQOWQ2fiLliJsb5lmW3juEjtwGHHZBLt5WCmRK0c/MZK2KL3skanN/Xq7KEK5z5a0OUxa4VX9W+xKmTplnwp27+3h86XTJ7PptJBGdauBUY/dIid561twR5GAUfW9JafPWEjjxwKeeeb8TmuPUGD8CwWevQULCE6Ox9mFqZOy7FVA5Z9jprO4ow5LjAhLQfkZI4UH0DlDI0MR6xLIMMHMDmnhU8k0WC7IscPcF0ZHikL+wwOGBwyjEgtDjiGxAkkTiEZGRmOOZfzVPgAJWdWpmGf6+CVGj+gdWV2IAG9Kxr8gNFVy4RGfw7NeUUW7FYWcMYa92AHvmpDAxntbrgON+gsoBWMS1ncylrPEnh6ATB8Gg39blAzHlKANJEYqqRhmJIGnZIGvQY03E1ohJvoI4snHaOUdIxW0jFGScdYDWicm5DBTeLGkM3Ch9uEjazzZoYi19d4ezp7arVZwRu5Nhtpn4r+79enCQUBLZZiGHw8LJufFrzkNFEqtDAA5fQzQ2hGp/ZhmPgoMS9PxcUHp9caiFQvyI1gdXxLuVR0vaTj2+3MZlKnF4yOrtcE4w2iv153/TrR3xCMx3xNJtTqeIOd0xRt0IvQXau9dq3u6tVaw2VR4o3iGYTo14+eez1m7hTNPnLhTKINSnd23ED0AbGop1rvZDbbrD3rZjyw5ePwOXkVOmGcyt5+xRwi0Zvt/Mw8vmKH/QzmCpP9gTNdv0QqZvn6mtT5PN9sWr+fbnJ2I9IjhAX59vhPNOTUGvwNmOpcRZGR6EWF0DVyRtb1QVbyBvNsc83aq4C8ZdUtXvrhiEoV33PEfc5FF4DklIoFy97gTi7DSOsja6ptmmU6r7DGe86CxW4Ns812dmai5/kBG5ulMx21JqN9ozmz/fwQFdNXOmj+IGFlHz3Hjf01u57/eLXuaZq0uB2cjXTN9lbtBWaujVyIHOU5sUlUUlZqckqbrMjCmOyWCUVtNRVuQ1yqO3CUWS2Xpba3LQnLCwn2jw6OL82NL0rJ6Z6REFldF5bcjwuqCQmOLWmSuvmIvFHETSfH8SPLRbWLiyvX9I82vaKCbOVVQSq5qC6MyvBw2F4ke9ihu3qe09Z9/oXW+ceySuJyG5xFgV90KeuQbarVWstcxPNn2tbsxC9OUMlkm8dUzfIIb5qaa3swq2oRL4grFeSnT4qM9/Twuesr2h7KXIw8XbCbUpAd3pR90LZC0s/wIM99fipxH8vKxFDZ0X59zniF7kS9qDL0NBddkRPer6govE9lbhSN5EJR3kdYv8qcgPbv37Vv/+596Kx9AblJnt8dDvnbqN6P2K+w+m2zCnspY51WWfJwcdLNFVM574MJfUXRVSVyo9je71rzgqqbQpGpOryqzFn72N20tl2V5irsz0WVJGRnVZ11/upwSGutulfZRCa4fZr3tsWWzg3tzl1+fJjnFcsUvHDoU8+Dbep9AuWBNVYDO47IRv3/hikEfsvwp4kbpl+0zfXK/vrw5gHIiOZoMZCJUOQUQAvodxhSHjDCZwyh8AKU0UgYAoSMhM0FbyaAUarlJ4go5QOemhc4Jl2KEbRgCWCLMoLgwE6rXIxHBR9xJE4qzQZv1mOoFP2EbpfqfsBn6doPiEIo1+baLJlYcylPPG/58VAWHUVEpc6sjY8N+51WvVoqpJNREZEkUhBeHwDCuITZ5QVGcqW0JJOUFQSJ8UniTs5lkEtyWGpnkJKA4am1Pl9QhEw0G7RREmK5UgnxUGEuq1YRttbxXCLnS6FkrLvf/7ONEOFp8cb8tSbDAUSM8D0Yz2ZfimNi5tw5wxG7ZfOp3aI2QxYVsdJqN1RaDN5MlxEanqKd6zt6qHT0E1O8KOF9mi6N+OX9fZv1ciGXTsQ4RRAJ4o6jxIIxNJZzdxBEoNOYvREsW88aHdEjxM/VSeSlo9d6aVLtR+M3iabOTWuaKVO+cUr6JQA84P8OBYAXxa8PWz6Llre0HQAWsiOi/nSaRTUI6OceQDBcmaca0JXMQGCT4NB1KM91M2FfGqylEZApyX1aDfTlsQ/qOhT6ajABwESFiH0fFgZTtJTk5+zFO3GySrOJkInajeR7w2m6b4I0a7M9wXC+cYvIEb75bdjZuazddAYIQpNkCoxd2k6Xs8mHjK3UbMwYq1lFrzmgZCeHloQcrfMm/2PCbk4HwkjzW9Xg5HCxLQqWKIJ2EsuoMRM2UYHkLZLWLHZzAAA=) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="900" height="250" fill="url(#bg)"/>
-    <text x="840" y="215" text-anchor="end" class="jp" font-size="170" fill="#FF4D6D" opacity="0.07">合成</text>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <!-- glow border pulse -->
-    <rect x="2" y="2" width="896" height="246" rx="13" fill="none" stroke="#FF4D6D" stroke-width="6" filter="url(#blur)" opacity="0.25">
-      <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="0.75" y="0.75" width="898.5" height="248.5" rx="13.5" fill="none" stroke="#FF4D6D" stroke-width="1.5" opacity="0.6">
-      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-200" y="0" width="200" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-200;-200;900" keyTimes="0;0.4;1" dur="6s" repeatCount="indefinite"/>
-    </rect>
 
-    <!-- link pill -->
-    <rect x="776" y="26" width="96" height="28" rx="14" fill="none" stroke="#FF4D6D"/>
-    <text x="824" y="45" text-anchor="middle" class="mono" font-size="13" fill="#FF4D6D">live ↗</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <!-- copy -->
-    <text x="36" y="48" class="mono" font-size="12" letter-spacing="1.5" fill="#E6B450">BUILT IN 24H · CONVERGENCE 2K26 · VNR VJIET</text>
-    <text x="36" y="92" class="sans" font-size="36" font-weight="800" fill="#EDEDF2">Synthora</text>
-    <text x="36" y="128" class="sans" font-size="16" fill="#C4C4D0">Clinical synthetic data lab, designed and shipped inside a 24-hour hackathon.</text>
-    <text x="36" y="152" class="sans" font-size="16" fill="#8A8A9A">Python data stack (Pandas, Scikit-learn) behind FastAPI, with a React + TypeScript UI.</text>
+</style>
+<defs>
 
-    <!-- stack chips -->
-    <g class="mono" font-size="12" text-anchor="middle">
-      <g class="chip"><rect x="36" y="184" width="64" height="26" rx="13"/><text x="68" y="201">Python</text></g>
-      <g class="chip"><rect x="108" y="184" width="64" height="26" rx="13"/><text x="140" y="201">Pandas</text></g>
-      <g class="chip"><rect x="180" y="184" width="107" height="26" rx="13"/><text x="233.5" y="201">Scikit-learn</text></g>
-      <g class="chip"><rect x="295" y="184" width="71" height="26" rx="13"/><text x="330.5" y="201">FastAPI</text></g>
-      <g class="chip"><rect x="374" y="184" width="56" height="26" rx="13"/><text x="402" y="201">React</text></g>
-      <g class="chip"><rect x="438" y="184" width="92" height="26" rx="13"/><text x="484" y="201">TypeScript</text></g>
-    </g>
-
-    <!-- petals -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="640,-15;700,265" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.85;1" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <g transform="scale(0.8)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="760,-15;720,265" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.85;1" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="360;0" dur="7s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="860,-15;880,265" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <g transform="scale(0.7)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</defs>
+<defs><clipPath id="c"><rect width="900" height="300" rx="16"/></clipPath>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<g clip-path="url(#c)">
+<rect width="900" height="300" fill="#111113"/>
+<rect x="14" y="14" width="310" height="272" fill="#09090b" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="14" y="14" width="310" height="272" fill="url(#grid)"/>
+<g transform="translate(54 64) scale(1.45)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="0.69"><circle cx="24" cy="60" r="10"/><circle cx="66" cy="38" r="10"/><circle cx="66" cy="82" r="10"/><circle cx="108" cy="60" r="10"/><rect x="128" y="50" width="20" height="20"/><path d="M34 56L56 42M34 64L56 78M76 42L98 56M76 78L98 64M118 60H128"/><path class="dash" d="M14 100C50 110 110 110 148 96" stroke-dasharray="2 3"/></g><g transform="translate(54 64) scale(1.45)"><circle r="2.51" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M24 60L66 38L108 60L138 60" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="34" class="mono" font-size="9" fill="#8e8e93" text-anchor="start" letter-spacing="1.2">PREVIEW // DATA LAB</text>
+<text x="314" y="276" class="display" font-size="64" fill="#ffffff" text-anchor="end" fill-opacity=".08">01</text>
+<text x="870" y="250" class="jp" font-size="120" fill="#f472b6" text-anchor="end" opacity=".06" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif">合成</text>
+<text x="352" y="50" class="mono" font-size="11" fill="#f472b6" text-anchor="start" letter-spacing="1.3">(01) // BUILT IN 24H · CONVERGENCE 2K26 · VNR VJIET</text>
+<text x="350" y="116" class="serif" font-size="58" fill="#fafafa" text-anchor="start">Synthora</text>
+<text x="352" y="168" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">Clinical synthetic data lab, designed and shipped inside a</text><text x="352" y="189" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">24-hour hackathon. A Python data stack (Pandas, Scikit-learn)</text><text x="352" y="210" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">behind FastAPI, with a React + TypeScript UI.</text>
+<rect x="352" y="245" width="61" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="382.7" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Python</text><rect x="421.4" y="245" width="61" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="452.09999999999997" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Pandas</text><rect x="490.79999999999995" y="245" width="103" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="542.1999999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Scikit-learn</text><rect x="601.5999999999999" y="245" width="68" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="635.7499999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">FastAPI</text><rect x="677.8999999999999" y="245" width="54" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="705.1499999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">React</text><rect x="740.3999999999999" y="245" width="89" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="784.8999999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">TypeScript</text>
+<rect x="795.6" y="30" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="809.6" cy="43" r="3" fill="#f472b6"/><text x="819.6" y="47.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">LIVE ↗</text>
+<rect class="edge" x=".5" y=".5" width="899" height="299" rx="15.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

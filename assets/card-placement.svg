@@ -1,46 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="440" height="170" role="img" aria-label="placementIntelligence — scores student placement readiness with PostgreSQL feature engineering, Random Forest, and a hybrid rule plus ML insight engine">
-  <title>placementIntelligence</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <clipPath id="frame"><rect width="440" height="170" rx="12"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="placementIQ: Placement readiness scoring: 5-CTE PostgreSQL features, Random Forest, hybrid rule + ML insights. Stack: PostgreSQL, FastAPI, Streamlit, Docker.">
+<title>placementIQ: Placement readiness scoring: 5-CTE PostgreSQL features, Random Forest, hybrid rule + ML insights. Stack: PostgreSQL, FastAPI, Streamlit, Docker.</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,d09GMgABAAAAAA3AABEAAAAAG9wAAA1lAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiYbghIcKgZgAHQINAmcDBEICpEkjmMBNgIkAzALGgAEIAUGByAMgScbVxkF45gpsHEgY4behvi/TjCHTPxjWrXapjyzptIqssPhVMKUsbbk+7ZDYaMY5u63GHqyJ9tlHuDtvf3zXyShUGglTGfZSKHwaIQks/7Tt1l/7q2qNhqzGB03II5NxiBjIp+zya6T1U8Tybo/9y8T4Pm0mVxUCSvwlR/2aAN0sCGZEvY5JAWl856L2kW9XfW0hxnMq4R0VrZ+1KH/AdZhmyVrF8Q0MyH3km0qFjG5e5kempKuBExaa6LFtoca6AHhbNwut4diMwPQ//+50r7785dRFVE4QAukZPZnZk5gKZmFLNDMArbJlEcVCIRBRQyuRlcYlLpW9tTWkJ0TdIpZCQ+srtU2eJmwUebL/kAAbKAbgWB5xwiKwPNbaMIAuDBdXAvP0V1nj8MDCQAvIfaRfafhIgOtTYJhqDCM64Hb7sBLMOri+9RW/t3mlb9n0F/iK39dkQQFev8MBkF0KVgQqhsyU0PRNJfcMxi6wV0RJUkBu7egzShRsUX2u0u6j66HArjMGwEsvzwc2o4W6kaakCD+5vJFsQAHZ8VP/r8aVhklwXLo/7xtOGIHGMBlzxAEKE1ip+YDn0TCwVKswi7swT4cx0mcFXGxAn70z8QN61GrRrVSJQoj7FqRKS5Ey+Zf0f8dlUH+QeXHLGap/He0u27QJWBdGEaR9yfwVO/R7n8GhjZpe01zade9wJ7/G8nQnpnuGmvBJpDXQQdSPnkHAafMHQy1ah0C0uyLpTNLvk+QkpIvvNT3pXmQML8uBNtg9nODvFl0PDDA5KnvX7IF7s6zvLx/SSyX+i4oi+4rKVgZ9mIXkQGeJF0iCDOQnEYRL8yrGmmEhRtk/tm1yTSHsyHaYbAIj9NfId5t2o3KyhtUy4hF+qYz/RqlpIbc0Fa9GXII69P7gGnBIXNpy9UiS0ug7hTr1g1LUtJOMUbfBnZszsDqAJZ3moVUU1ldaN15PvGlGdBFT1TaHWOTIxTLqwTFT0GE6qNDQYaC9NwIOicB3TyGeWNtVrA4NIvLRNFe9I6XcqFxvtFAXNhQGQ2otvV/Hkrr/D0hUfqGHZl3QpqYPI1Bo41C5j5AYUzjleZqDh2Y7HVgT5PhNM2rgDVchjtzqBuG3naYEIHDPJydyLRbiATIlAjlT4PHjSx05kzKD/1dGzvkWjyW8m1C96ZQkEd6kmHbWKWxt4Vqn8zC2SRjMxvhQfkDLuvipmDSlAgstSaP0Omz7bunksgnwRq18a51eFF44JC9deDwASoiePmORp7ebj7iy8Bq+Bocfohil5vKiUx72saKn0nanbrkGNKbBvD+ayiyN4jXcfd1AVKwcSe8/zKYxg4p2G8IBYH+NzWg3B6qHn9EkIfdF28N3+WgFRWET0KxYCjSfVtWzg2+ttVM322+ASHOO5TZGfFyjK/kOZbgr2Xx4h0LENQBRDDZkcj02cJYKuD8ayBgXoZ4zOM2qHhJx7G15eRfOrXkvTcChR4aqiU0FszH5rXoiKAg3HNEVUYUY0xxJqiKSapmimqYRrVMpzpmUIKZtZ1QF1wWrbz/GlQq6PMJs6ujqzwqwn9G7I5q4b9HzcES3lC1EaqHg0iLqYh6OGiAohGKJiiaoWiBohWKNijaoeiABnsgdcxSb0giVqQvhdH3aoAKPWFb3IcANcbZaTv6ITIWhwY0b+hr+7ID6cYANODpA8Uzchh0V6K/XZQsD8P9qKgxaKHlAAsOQZ4IXzOMpbSWQ7Z7h0IcURRA5AB7WOGFbpQhWVb3qCQhtYxVsEG+f0eOFKpztSMN3QBxlvFNR1A4RW5IJWPQ6GF/25aPbaxZwq6xETLfpUWWT991jAJEiJpHOtIhb17slMPF3l7bYyJ1m44cxZhfqm6moJlHqBR2vqw8eeY27EtdV7Mv8/pG9F4Fi9I2Itk6Sn1PhBUQL3ieN6ZLSKZGUczNDJPMBsXULxHtkbKKILOO8oZRLI5g1xRGW01S65o0derJHwdWnlGEK5D5f8RK14TifTFdhF1zdIybYzARQWVb6w1v1IQfC0QdFcFXyxI5qejjMbYMDrc2VFKrNb6hTlDeqEBzYLW3H188flxqwHsdplvUF05twgG++YAJp8xHn5fbM1CpDCkfN48yTMw0BqljVfpkqRcwcnbiqZmsPYe+zEiHnAejwdNZAGPROiLCbBvbNLQLjRV9SbTIj0iI5mfjd2Zs89qLGJ1bpZZKN1i4p1GsIfdZKzyq/4pxIAu1xEvZvrVuGBsypTaKSotrMdozjLYEkKXUarMF3bACluaHn/lWhye5esoVnWyPybLW5Sgg2yRFDUUwolHpeogMVSoZtY3VYNYMYtpEq2S5CnSCaCgZURWLUDP0BgyStSJRF4vQM+oH2JeAakORiEZxCGMJmqQKgKlENItDmEvoC7bgbImcrZCzNXJ9AwbFtuKadrEIe4ZxEA2MHZWJTnEIZwm6pAqAq0R0i0O4S8x6oGjch8YzwyS6+Qux/ra78kDS9EEBjL4RSL8I6F8uSSAMzQMMD/n2DoQcAIh7seaHBKLFHWVI3JC5oXBD5YbGDZ0bRpRjcsfijs0dhzsudzzuwT+Ef9eHWwfaZicHjPsHtcbG6HsYfcTeZPF+fSNXCAJVKnmBHyC02EU+k9MHXVBaTZpzbwODwBcgT/fxYcumrgsNDdittaDh0HQS1rmuTHoMcKfBoWDsdusQSIWfI2JqKiIVU9jCWAjvJtfLRePT1+cDqaCZoQAuGmNX+dsvG25qbVn99luaO/oku+YPLo7Z/a8L+bPhgpZ4zw5oshUFPwZ+/vD6+e9o7tAq72P2YF3qlyj28iLSnJ1WedwpHibZsuc++6iGwSGA+S6aY6juz0t1VhUWhtrX6+annm4m/fITZBIcRd3KUgBnEBZKWNv7kFUeJy7DJ5vbUOSaJ97/+n3I4gM0mT0AvFHdvDwC+dfm65pK1NTGIrLZNhQtAvOLl3iBsspIxI61OuAKolNru3okXnBduwPGG8FSJ83tWn+icPl5LT+LyHVrU4RsorYx9vhJTrQYG7OtZoFUsMFFrdvADDe+SSKGTXBsLnEzvogBwVowky2rK0HVub9/LsYwkr8Nz+HHN0hIGk8K0mK50Gft5D4JF8Mbebs3TRfWQObDkz55WJeLSRRrbbmxT3d/T5HpTEOCpP2aFDdgp6Ts20fS3NpXqr9v+0oz/37V2ngcLeXt2T1DD/zP9eLvFms9+OijKx5YPL3yAfWfv/LBVJDRsbaLTUB920TvnHtL33FVPD1+he2vIadA2/4farszA6wEsNUd2DAbZ+mAtEM8qGr+zMXbX0HaP9GqElR6J6eeVNj8tNE1PcriUVw3ELGhkOTMKfRSiNcG7N/ePOjH7yB3XHsk6dZFd+db3oFu01mLWtSLY1Nofcun2P1LK7qDVuT7xZR3HqsnmcQncp1w6WP8emG1bDrvxkXTc0mHPl6ZhIrDxG+ir07IhSAXRs1OjodAArdje3eNJZcauOi9fxkA+waC6dwIuCDSOnt9sh65hfDKQPtObtoy3n+FnLgSxYQ49OccL/8oUbv5GNPt/oSXE6yaEwqJTNdqwyR9p9074VEeJkpKpB8x2OHPVxdKrRPmZs7iG9naO00bS4jZScy3gwI+aui25IFmL6UZhWio6W2OqnW2wHTxmmrT61HpzwQ9NJhLxqk4zuy2dM1g1ObFY5SuUbwYgs2cPPpHRDkXLlxy8sCYW4qWiPc/R5xkLlrjQvq8bVP4ICMB5eyf92K4sE94PDK+Ixo7+98KiBwHwy2SFMCOhl4upvM5AMgMGoIFTGZiLgIQDHEATMQbwEw7JBHTCsDrcdtwwRVWWrQzEwWRp8QEeDFDCPrQSA1Cj3RmhjQSkqXgWUhJu0AUKoEZuxQBccx0dxEG+7tS3anGer8XndSpY158A5gUsZqF0ml2uwBd0vtcAJHYBSGiJUiJXZrJQLhkkWHcvx5mBgcIAxODEz3dHW3NjU5ddTwU8Njop34XcUqnCSWypVDSL4RkPqoG0bkjocGprY6EfB5TRwu1yGVnINPvy1LMGqTAUvEBaFoTLQTXixO19ZJNDbWtidZ4NBTw2i23hmpMYasRfINEw6gn55njXoaiok5K0S7BTOQvadIQ0JfcunllKZdJDra3OnWZuQfpgNna4SVIUuxrMc01QnEdHEl1d8DnLqKC5hqLe1kqTlQqqJOUVrXCJe0peItUkjAxlsylcu2t9YkH5A7TkNE2ZRIJugcLvgwaKdLUrCSnkL9cKSO4Ca3NDU7NHeb3Ggod1EHE9zv+V71/Zupn31jjfzOwxO8A4KfWfy8E4LfL7+cyKu38rIgA0MBA6/nd2eSFS0WAyFx8/9o2b8Zx/KtTXIM2ug4xWoMo7UEUP4LBC/DSt/DSK7BJwMJDZJtg4xATN6MNa3FNybjWYwsRJHGEqBRrwX715S/g/dXGTxJdu6mbvnRd5uST0HNPRQkd151P2wZZTVxIW9jIvSQyILg6mRy3fRECKDzZRFeuMn4ik7wxi/aytuoXDDQhKGyqfrK1c7xkzIJkaNke/TKx3+xpj0aejheoctnkNU/yDn1a7dVQKAAAAA==) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="440" height="170" fill="url(#bg)"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#2A2A36"/>
-    <rect x="0.5" y="0.5" width="439" height="169" rx="11.5" fill="none" stroke="#FF4D6D" opacity="0.2">
-      <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5s" begin="3.6s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-120" y="0" width="120" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-120;-120;440" keyTimes="0;0.5;1" dur="7s" begin="3.6s" repeatCount="indefinite"/>
-    </rect>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <rect x="352" y="18" width="68" height="24" rx="12" fill="none" stroke="#FF4D6D"/>
-    <text x="386" y="34.5" text-anchor="middle" class="mono" font-size="12" fill="#FF4D6D">repo ↗</text>
 
-    <text x="24" y="34" class="mono" font-size="11" letter-spacing="1.2" fill="#E6B450">ML · DATA ENGINEERING</text>
-    <text x="24" y="66" class="sans" font-size="24" font-weight="800" fill="#EDEDF2">placementIntelligence</text>
-    <text x="24" y="96" class="sans" font-size="14" fill="#C4C4D0">Scores student placement readiness: 5-CTE PostgreSQL</text>
-    <text x="24" y="118" class="sans" font-size="14" fill="#8A8A9A">features, Random Forest, hybrid rule + ML insights.</text>
-    <text x="24" y="150" class="mono" font-size="12" fill="#FF4D6D">PostgreSQL · FastAPI · Streamlit · Docker</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="330,-12;380,182" dur="11s" begin="-2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-2s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</style>
+<defs>
+
+</defs>
+<defs><clipPath id="c"><rect width="440" height="250" rx="14"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="440" height="250" fill="#111113"/>
+<g transform="translate(318 150) scale(0.62)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="1.61"><circle cx="24" cy="60" r="10"/><circle cx="66" cy="38" r="10"/><circle cx="66" cy="82" r="10"/><circle cx="108" cy="60" r="10"/><rect x="128" y="50" width="20" height="20"/><path d="M34 56L56 42M34 64L56 78M76 42L98 56M76 78L98 64M118 60H128"/><path class="dash" d="M14 100C50 110 110 110 148 96" stroke-dasharray="2 3"/></g><g transform="translate(318 150) scale(0.62)"><circle r="5.87" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M24 60L66 38L108 60L138 60" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="40" class="mono" font-size="10" fill="#f472b6" text-anchor="start" letter-spacing="1.2">(07) // ML · DATA ENGINEERING</text>
+<text x="24" y="92" class="serif" font-size="40" fill="#fafafa" text-anchor="start">placementIQ</text>
+<text x="26" y="122" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">Placement readiness scoring: 5-CTE</text><text x="26" y="141" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">PostgreSQL features, Random Forest,</text><text x="26" y="160" class="sans" font-size="13" fill="#b4b4ba" text-anchor="start">hybrid rule + ML insights.</text>
+<text x="26" y="224" class="mono" font-size="11" fill="#8e8e93" text-anchor="start">PostgreSQL  ·  FastAPI  ·  Streamlit  ·  Docker</text>
+<rect x="341.6" y="22" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="355.6" cy="35" r="3" fill="#f472b6"/><text x="365.6" y="39.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">REPO ↗</text>
+<rect class="edge" x=".5" y=".5" width="439" height="249" rx="13.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

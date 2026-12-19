@@ -1,78 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="Fizzi — AI-powered platform for a fictional craft soda brand: 3D storefront, CRM dashboard, and Fulky, a voice sales agent">
-  <title>Fizzi</title>
-  <style>
-    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
-    .jp   { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', 'Songti SC', serif; }
-    .chip rect { fill: #0B0B10; stroke: #2A2A36; }
-    .chip text { fill: #EDEDF2; }
-  </style>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#16161F"/>
-      <stop offset="1" stop-color="#0E0E15"/>
-    </linearGradient>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFB3C6" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#FFB3C6"/>
-      <stop offset="1" stop-color="#FFB3C6" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4"/></filter>
-    <clipPath id="frame"><rect width="900" height="250" rx="14"/></clipPath>
-    <path id="p" d="M0,-4 L-2,-7.5 C-6,-7.5 -8,-2 -6,2 C-4,6 -1,8 0,8 C1,8 4,6 6,2 C8,-2 6,-7.5 2,-7.5 Z"/>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 333" width="900" height="333" role="img" aria-label="Fizzi: AI-powered platform for a fictional craft soda brand: 3D storefront, CRM dashboard, one REST API. Fulky, a Retell AI voice sales agent, turns shopper events into scored leads. Stack: Next.js, React, TypeScript, Express, MongoDB, Socket.IO, Retell AI.">
+<title>Fizzi: AI-powered platform for a fictional craft soda brand: 3D storefront, CRM dashboard, one REST API. Fulky, a Retell AI voice sales agent, turns shopper events into scored leads. Stack: Next.js, React, TypeScript, Express, MongoDB, Socket.IO, Retell AI.</title>
+<style>
+@font-face{font-family:'Anton';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'Instrument Serif';src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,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) format('woff2');}
 
-  <g clip-path="url(#frame)">
-    <rect width="900" height="250" fill="url(#bg)"/>
-    <text x="840" y="215" text-anchor="end" class="jp" font-size="170" fill="#FF4D6D" opacity="0.07">泡</text>
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
 
-    <!-- glow border pulse -->
-    <rect x="2" y="2" width="896" height="246" rx="13" fill="none" stroke="#FF4D6D" stroke-width="6" filter="url(#blur)" opacity="0.25">
-      <animate attributeName="opacity" values="0.1;0.45;0.1" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="0.75" y="0.75" width="898.5" height="248.5" rx="13.5" fill="none" stroke="#FF4D6D" stroke-width="1.5" opacity="0.6">
-      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="4s" repeatCount="indefinite"/>
-    </rect>
-    <rect x="-200" y="0" width="200" height="2" fill="url(#sweep)">
-      <animate attributeName="x" values="-200;-200;900" keyTimes="0;0.4;1" dur="6s" repeatCount="indefinite"/>
-    </rect>
 
-    <!-- link pill -->
-    <rect x="776" y="26" width="96" height="28" rx="14" fill="none" stroke="#FF4D6D"/>
-    <text x="824" y="45" text-anchor="middle" class="mono" font-size="13" fill="#FF4D6D">repo ↗</text>
+@keyframes dash{to{stroke-dashoffset:-20}}
+.dash{animation:dash 1.4s linear infinite}
+@keyframes glow{0%,100%{stroke-opacity:.12}50%{stroke-opacity:.42}}
+.edge{animation:glow 5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.blink{animation:blink 1.8s ease-in-out infinite}
 
-    <!-- copy -->
-    <text x="36" y="48" class="mono" font-size="12" letter-spacing="1.5" fill="#E6B450">FULL-STACK · 3 APPS · ONE API</text>
-    <text x="36" y="92" class="sans" font-size="36" font-weight="800" fill="#EDEDF2">Fizzi<tspan dx="14" class="mono" font-size="13" font-weight="400" fill="#8A8A9A">repo: Fizzy</tspan></text>
-    <text x="36" y="128" class="sans" font-size="16" fill="#C4C4D0">AI-powered platform for a fictional craft soda brand: 3D storefront, CRM, one REST API.</text>
-    <text x="36" y="152" class="sans" font-size="16" fill="#8A8A9A">Fulky — a Retell AI voice sales agent that turns shopper events into scored leads.</text>
+</style>
+<defs>
 
-    <!-- stack chips -->
-    <g class="mono" font-size="12" text-anchor="middle">
-      <g class="chip"><rect x="36" y="184" width="71" height="26" rx="13"/><text x="71.5" y="201">Next.js</text></g>
-      <g class="chip"><rect x="115" y="184" width="56" height="26" rx="13"/><text x="143" y="201">React</text></g>
-      <g class="chip"><rect x="179" y="184" width="92" height="26" rx="13"/><text x="225" y="201">TypeScript</text></g>
-      <g class="chip"><rect x="279" y="184" width="71" height="26" rx="13"/><text x="314.5" y="201">Express</text></g>
-      <g class="chip"><rect x="358" y="184" width="71" height="26" rx="13"/><text x="393.5" y="201">MongoDB</text></g>
-      <g class="chip"><rect x="437" y="184" width="85" height="26" rx="13"/><text x="479.5" y="201">Socket.IO</text></g>
-      <g class="chip"><rect x="530" y="184" width="85" height="26" rx="13"/><text x="572.5" y="201">Retell AI</text></g>
-    </g>
-
-    <!-- petals -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="640,-15;700,265" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.85;1" dur="12s" begin="-2s" repeatCount="indefinite"/>
-      <g transform="scale(0.8)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="760,-15;720,265" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.6;0.6;0" keyTimes="0;0.1;0.85;1" dur="15s" begin="-9s" repeatCount="indefinite"/>
-      <g transform="scale(0.6)"><use href="#p" fill="#FF4D6D"><animateTransform attributeName="transform" type="rotate" values="360;0" dur="7s" repeatCount="indefinite"/></use></g>
-    </g>
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="860,-15;880,265" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;0.7;0.7;0" keyTimes="0;0.1;0.85;1" dur="13s" begin="-5s" repeatCount="indefinite"/>
-      <g transform="scale(0.7)"><use href="#p" fill="#FFB3C6"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="5s" repeatCount="indefinite"/></use></g>
-    </g>
-  </g>
+</defs>
+<defs><clipPath id="c"><rect width="900" height="333" rx="16"/></clipPath>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<g clip-path="url(#c)">
+<rect width="900" height="333" fill="#111113"/>
+<rect x="14" y="14" width="310" height="305" fill="#09090b" stroke="#ffffff" stroke-opacity=".1"/>
+<rect x="14" y="14" width="310" height="305" fill="url(#grid)"/>
+<g transform="translate(54 64) scale(1.45)" fill="none" stroke="#fafafa" stroke-opacity=".55" stroke-width="0.69"><rect x="18" y="14" width="124" height="92"/><path d="M18 26H142M44 26V106"/><path d="M54 38H110M54 46H96"/><rect x="54" y="58" width="38" height="36"/><rect x="98" y="58" width="34" height="16"/><rect class="dash" x="98" y="78" width="34" height="16" stroke-dasharray="2 3"/><path d="M24 34H38M24 42H36M24 50H38"/></g><g transform="translate(54 64) scale(1.45)"><circle r="2.51" fill="#f472b6"><animateMotion dur="5s" repeatCount="indefinite" path="M132 20L110 38L73 76L115 86" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"/></circle></g>
+<text x="26" y="34" class="mono" font-size="9" fill="#8e8e93" text-anchor="start" letter-spacing="1.2">PREVIEW // 3D COMMERCE</text>
+<text x="314" y="309" class="display" font-size="64" fill="#ffffff" text-anchor="end" fill-opacity=".08">03</text>
+<text x="870" y="250" class="jp" font-size="120" fill="#f472b6" text-anchor="end" opacity=".06" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif">泡</text>
+<text x="352" y="50" class="mono" font-size="11" fill="#f472b6" text-anchor="start" letter-spacing="1.3">(03) // FULL-STACK · 3 APPS · ONE API</text>
+<text x="350" y="116" class="serif" font-size="58" fill="#fafafa" text-anchor="start">Fizzi</text>
+<text x="352" y="168" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">AI-powered platform for a fictional craft soda brand: 3D</text><text x="352" y="189" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">storefront, CRM dashboard, one REST API. Fulky, a Retell AI</text><text x="352" y="210" class="sans" font-size="14" fill="#b4b4ba" text-anchor="start">voice sales agent, turns shopper events into scored leads.</text>
+<rect x="352" y="245" width="68" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="386.15" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Next.js</text><rect x="428.3" y="245" width="54" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="455.55" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">React</text><rect x="490.8" y="245" width="89" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="535.3" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">TypeScript</text><rect x="587.8" y="245" width="68" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="621.9499999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Express</text><rect x="664.0999999999999" y="245" width="68" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="698.2499999999999" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">MongoDB</text><rect x="740.3999999999999" y="245" width="82" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="781.4499999999998" y="261" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Socket.IO</text><rect x="352" y="279" width="82" height="24" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".16"/><text x="393.05" y="295" class="mono" font-size="11" fill="#fafafa" text-anchor="middle">Retell AI</text>
+<rect x="795.6" y="30" width="78" height="26" rx="13" fill="#f472b6" fill-opacity=".08" stroke="#f472b6" stroke-opacity=".6"/><circle class="blink" cx="809.6" cy="43" r="3" fill="#f472b6"/><text x="819.6" y="47.5" class="mono" font-size="11" fill="#fafafa" text-anchor="start" letter-spacing="1">REPO ↗</text>
+<rect class="edge" x=".5" y=".5" width="899" height="332" rx="15.5" fill="none" stroke="#f472b6"/>
+</g>
 </svg>

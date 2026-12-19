@@ -1,11 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" width="180" height="40" role="img" aria-label="LinkedIn">
-  <title>LinkedIn</title>
-  <style>.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }</style>
-  <rect x="0.75" y="0.75" width="178.5" height="38.5" rx="19.25" fill="#0B0B10" stroke="#FF4D6D" stroke-width="1.5">
-    <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-  </rect>
-  <circle cx="22" cy="20" r="4" fill="#FF4D6D">
-    <animate attributeName="r" values="3;4.5;3" dur="3s" begin="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <text x="100" y="25" text-anchor="middle" class="mono" font-size="13" letter-spacing="1.5" fill="#EDEDF2">LINKEDIN ↗</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 44" width="200" height="44" role="img" aria-label="LinkedIn">
+<title>LinkedIn</title>
+<style>
+@font-face{font-family:'JetBrains Mono';src:url(data:font/woff2;base64,d09GMgABAAAAAALgABAAAAAABZAAAAKIAAI2BAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwqBmA/U1RBVF4AXBEICoM8gk0BNgIkAxQLFAAEIAVyByAMBxv1AwAeg+NuM4QWiyWG/9qt5+oinv9nv2/73CdjimsikUhi2i1anYxYSyYlflafkGgjPp/d+3febLSI3AFQJ7FKWqEnq39+Uav/y7xh/99NvSmQQABw3ByUZr1At3Fgx237GvW8hBINA4LMXRm/pdZ27lBcQDAOKBG9CEZttlWO+wZHQ1ILqwDBqL32K84w6acZ1aVQZWLTbSWSD+ioV6J4wLn8P/IQlnEHihEAwXaAs0cBv7F9xwT9s3JHsxRjBGpvvWC7TsSwwrwGu9XLvPxqgkfPMorJFKK30UGFCkMGIQ+B/EUD9+o7hjMvCwIKzQlaOrB1GkwaVnrbnRAgWOiOif+rMHycBT2xuujQV198fgWIkERUZ04hRsAsxvAMfAK0oFHiB5OWUp7leUFcfh0nJjCZQpddxI+JcT3396iFuzs2lnv9SGjTA8tyEoybqOyxIPtYImC05TDWcSIuibudwN5la7iMABdSph8eCG0pmzq1neRWZN7Ejory6AErzUUsaVow2K5i4svqS4qFsZPbfyNHY9wfHPrl2thneGl52WcWEr/MsCzPwABPLY8kzkI2fzwy6Ec/Qp8GRaLg6pjtWGS7C22W6FC8JAMepB415m1FFESiapDYGRiJxEH9R7kq4y+6rD0dVyvv5Sr03jrTOH5uLz3r/aldfHFf7Tx0YSH8Ws1NM6Pg9B2wsiCow61EU9JzmsyR/8OU/oJ/N+vTwGLQ7zOMUofqBb0C4aM5dZuB9lc8mFh9gUTJshVIViURjApGrNOACFOdo6i0UiiT1CoC4yb7zBqW4Ru/V9aova7KkadGsQyV4uQokCdftQDVMhQrkCVSmRIZSlFgNZa3Kn/O/7YxfQ==) format('woff2');}
+
+    .display{font-family:'Anton', Impact, sans-serif;}
+    .serif{font-family:'Instrument Serif', Georgia, serif;}
+    .italic{font-family:'Instrument Serif Italic', Georgia, serif;}
+    .mono{font-family:'JetBrains Mono', ui-monospace, Menlo, monospace;}
+    .sans{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;}
+    @media (prefers-reduced-motion: reduce){*{animation:none!important;}}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}.blink{animation:blink 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translate(2px,-2px)}}.arrow{animation:nudge 1.6s ease-in-out infinite}
+</style>
+<defs>
+
+</defs>
+<rect x=".5" y=".5" width="199" height="43" rx="22" fill="#111113" stroke="#ffffff" stroke-opacity=".18"/>
+<circle class="blink" cx="22" cy="22" r="3.5" fill="#f472b6"/>
+<text x="38" y="26.5" class="mono" font-size="12" fill="#fafafa" text-anchor="start" letter-spacing="1.8">LINKEDIN</text>
+<g class="arrow"><text x="178" y="27" class="mono" font-size="14" fill="#f472b6" text-anchor="end">↗</text></g>
 </svg>
