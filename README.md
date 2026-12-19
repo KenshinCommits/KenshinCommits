@@ -28,9 +28,6 @@
   <a href="https://rithwik-portfolio-ochre.vercel.app/#work"><img src="./assets/card-monolith.svg" width="49%" alt="Monolith: local-first macOS workspace with a headless Claude Code assistant and Ollama fallback." /></a>
   <a href="https://rithwik-portfolio-ochre.vercel.app/#work"><img src="./assets/card-cube.svg" width="49%" alt="Cube Solver: paint a real Rubik's Cube in 3D, validate it and follow an animated two-phase solution." /></a>
 </p>
-<p align="center">
-  <a href="https://unimarket-eosin.vercel.app/"><img src="./assets/card-unimarket.svg" width="49%" alt="UniMarket: campus peer-to-peer marketplace for MLRIT students, runner-up at Workshop Carnival." /></a>
-</p>
 
 <br/>
 

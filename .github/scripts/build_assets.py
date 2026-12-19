@@ -111,7 +111,7 @@ def hero():
 {t(1160, 284, "SIH 2026  · SIH26117", size=12, fill=CHALK, anchor="end")}
 {t(1160, 310, "24H BUILD · CONVERGENCE 2K26", size=12, fill=CHALK, anchor="end")}
 {t(1160, 336, "2ND RUNNER UP · PROJECT EXPO", size=12, fill=CHALK, anchor="end")}
-{t(1160, 362, "08 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
+{t(1160, 362, "07 BUILDS BELOW", size=12, fill=CHALK, anchor="end")}
 </g>
 <g class="r4">{t(1160, 400, "剣心", cls="jp", size=40, fill=SAKURA, anchor="end", extra=' opacity=".75" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, serif"')}</g>
 
@@ -291,9 +291,6 @@ SMALL = [
     dict(slug="cube", n="07", title="Cube Solver", motif="interface", cta="PORTFOLIO ↗", eyebrow="3D · algorithms",
          desc="Paint a real Rubik's Cube in 3D, validate it, then follow an animated two-phase solution.",
          tags=["Three.js", "TypeScript", "Kociemba"]),
-    dict(slug="unimarket", n="08", title="UniMarket", motif="systems", cta="LIVE ↗", eyebrow="Runner-up · Workshop Carnival",
-         desc="Peer-to-peer marketplace for MLRIT students: roll-number auth, an AI chatbot, email flows.",
-         tags=["Lyzr.ai", "Resend", "Auth"]),
 ]
 
 
@@ -376,7 +373,7 @@ def main():
     files = {
         "hero.svg": hero(),
         "header-work.svg": header(1, "Selected work", "Built slowly, made with care.", "03 featured", 11),
-        "header-builds.svg": header(2, "More builds", "Shipped for campus and hackathons.", "05 builds", 12),
+        "header-builds.svg": header(2, "More builds", "Shipped for campus and hackathons.", "04 builds", 12),
         "header-stack.svg": header(3, "Core stack", "Tools I reach for first.", "10 core", 13),
         "header-activity.svg": header(4, "Languages", "What the code is written in.", "live data", 14),
         "stack.svg": stack(),
