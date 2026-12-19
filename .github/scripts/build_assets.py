@@ -263,19 +263,19 @@ FEATURED = [
          desc="Website and slot booking for MLRIT's Equinox festival. I built the scroll-journey landing page, "
               "planet and SVG animations, registration flows, and the booking database with row-level security.",
          tags=["Next.js", "GSAP", "Three.js", "Supabase", "PostgreSQL"]),
-    dict(slug="sovra", n="03", title="SOVRA", jp="主権", kind="agentic AI", cta="REPO ↗",
-         eyebrow="Smart India Hackathon · SIH26117",
-         desc="On-premise, air-gapped agentic AI workbench for confidential industrial workflows. "
-              "Local RAG on Qdrant and a model router on Ollama. No data leaves the machine.",
-         tags=["Python", "FastAPI", "Ollama", "Qdrant", "React", "TypeScript", "Tailwind"]),
+    dict(slug="fizzi", n="03", title="Fizzi", jp="泡", kind="3D commerce", cta="LIVE ↗",
+         eyebrow="Full-stack · 3 apps · one API",
+         desc="Platform for a craft soda brand: a 3D animated storefront, a CRM dashboard with lead scoring, "
+              "and an AI voice sales agent, all on one shared REST API.",
+         tags=["Next.js", "React", "TypeScript", "Express", "MongoDB", "Socket.IO"]),
 ]
 SMALL = [
     dict(slug="sartorial", n="04", title="Sartorial", kind="AI styling", cta="LIVE ↗", eyebrow="2nd Runner Up · Project Expo",
          desc="AI fashion platform: Style DNA feed, a streaming Llama 3.3 stylist and WebAR try-on.",
          tags=["React", "TypeScript", "Supabase"]),
-    dict(slug="fizzi", n="05", title="Fizzi", kind="3D commerce", cta="LIVE ↗", eyebrow="Full-stack · 3 apps · one API",
-         desc="Craft soda brand: 3D storefront, CRM with lead scoring, and an AI voice sales agent.",
-         tags=["Next.js", "Express", "MongoDB"]),
+    dict(slug="sovra", n="05", title="SOVRA", kind="agentic AI", cta="REPO ↗", eyebrow="Smart India Hackathon · SIH26117",
+         desc="Air-gapped agentic AI workbench: local RAG on Qdrant and a model router on Ollama.",
+         tags=["Python", "FastAPI", "Ollama", "Qdrant"]),
     dict(slug="cube", n="06", title="Cube Solver", kind="3D solver", cta="LIVE ↗", eyebrow="3D · algorithms",
          desc="Paint a real Rubik's Cube in 3D, validate it, then follow an animated two-phase solution.",
          tags=["Three.js", "TypeScript", "Kociemba"]),
